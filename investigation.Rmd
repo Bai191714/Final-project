@@ -836,6 +836,7 @@ boot_hours %>%
   
 #we are 95% confident that the mean time to travel to work is between 8.73 hours and 9.02 hours  
 ```
+
 ```{r}
 max_hours <- bike_data %>%
   group_by(Date) %>%
@@ -894,6 +895,36 @@ bike_data%>%
   geom_smooth(method=lm,se=FALSE)+
   scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
   theme_bw()
+```
+
+```{r}
+bike_data%>%
+  drop_na(Visibility..10m.,Date)%>%
+  
+ggplot(aes(x=Visibility..10m.))+
+         geom_histogram(bins=100)
+```
+
+```{r}
+bike_data%>%
+  drop_na(Humidity...,Date)%>%
+  ggplot(aes(x=Humidity...,fill=Seasons))+
+         geom_histogram(bins=100)+
+  scale_fill_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
+  theme_bw()
+```
+```{r}
+bike_data%>%
+  drop_na(Temperature.蚓.,Date)%>%
+  
+ggplot(aes(x=Temperature.蚓.,fill=Seasons))+
+         geom_histogram(bins=100,
+                        position="identity",
+                        alpha = 0.5)+
+  labs(
+    x="Temperture",
+    y="count"
+  )
 ```
 
 
