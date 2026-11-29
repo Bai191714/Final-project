@@ -55,12 +55,19 @@ ggplot(data = bike_data,
 ```
 
 Positively Skewed
+(as median < mean
+504.5 < 704.602)
 8760 entries
 14 variables
 mean = 704.602
 median = 504.5
 IQR = 874.25
-What does this mean??
+
+High and Low Demand Days
+Deciding what is positive skew:
+Because bike rental data is positively skewed, rare peak days with extreme demand pull the mean upward (e.g. ), making it an unrepresentative baseline. Using the median provides a robust measure of typical daily activity—any rental volume above the median exceeds the 50th percentile of historical performance and reliably signals above-typical, high demand.
+
+
 
 
 **Exploring Temporal Variables**
@@ -101,15 +108,81 @@ TESTING
 H0: μ = 729.157
 H1: μ < 729.157
 
-Bootstrapping:
-  
-99% significance z= 
+As we have found that this causes a significant change to the mean we will continue by discarding all data points of non-functioning days to remove this confounding variable from other variable investigations. 
 
-x̄ =704.602 
+```{r}
+bike_data %>%
+  summarise(
+    total_mean = mean(Rented.Bike.Count),
+    functioning_mean = mean(
+      Rented.Bike.Count[Functioning.Day == "Yes"]
+    ),
+    non_functioning_mean = mean(
+      Rented.Bike.Count[Functioning.Day == "No"]))
 
-sd = 645.998
+bike_data %>%
+  summarise(
+    overall_mean = mean(Rented.Bike.Count),
+    functioning_mean = mean(
+      Rented.Bike.Count[Functioning.Day == "Yes"]
+    )
+  ) %>%
+  mutate(
+    decrease = functioning_mean - overall_mean,
+    percentage_decrease =
+      (decrease / functioning_mean) * 100
+  )
 
-As we have found that this causes a significant chnage to the mean we will continue by discarding all data points of non-functioning days to remove this confounding variable from other variable investigations. 
+
+daily_data <- split(bike_data, bike_data$Hour)
+
+observed_difference <-
+  mean(bike_data$Rented.Bike.Count[
+    bike_data$Functioning.Day == "Yes"
+  ]) -
+  mean(bike_data$Rented.Bike.Count)
+
+observed_difference
+
+set.seed(1234)
+
+bootstrap_differences <- replicate(1500, {
+
+  sampled_hours <- sample(
+    daily_data,
+    size = length(daily_data),
+    replace = TRUE
+  )
+
+  sample_data <- do.call(rbind, sampled_hours)
+
+  functioning_mean <- mean(
+    sample_data$Rented.Bike.Count[
+      sample_data$Functioning.Day == "Yes"
+    ]
+  )
+
+  overall_mean <- mean(sample_data$Rented.Bike.Count)
+
+  functioning_mean - overall_mean
+})
+
+quantile(
+  bootstrap_differences,
+  c(0.025, 0.975)
+)
+
+hist(
+  bootstrap_differences,
+  main = "Bootstrap Distribution of Mean Decrease",
+  xlab = "Decrease in Mean Bike Rentals",
+  breaks = 30
+)
+
+abline(v = observed_difference,
+       col = "red",
+       lwd = 2)
+```
 
 
 
@@ -369,9 +442,6 @@ Interpretation:...
 
 NEED TO LOOK AT
 
- "Humidity..."                     
- "Visibility..10m." 
- "Solar.Radiation..MJ.m2."
 HUMIDITY 
 
 ```{r}
@@ -441,36 +511,6 @@ glance(Bike_data_solar_lm)
 ```
 
 **Exploring Temporal Variables Part 2**
-
-DAYS
-
-```{r}
-
-bike_data %>%
-  drop_na(Rented.Bike.Count, Date) %>%
-  group_by(Date) %>%
-  summarise(
-    Mean_Bikes_Day = mean(Rented.Bike.Count),
-    .groups = "drop"
-  ) %>%
-  ggplot(aes(x = Date, y = Mean_Bikes_Day)) +
-  geom_col() +
-  labs(
-    x = "Date",
-    y = "Mean Bikes Rented",
-    title = "Mean Bike Rentals by Day") +
-  theme_minimal()
-
-```
-
-Interpretation
-
-
-**Exploring Further**
-
-
-
-
 
 WEEKDAYS
 
