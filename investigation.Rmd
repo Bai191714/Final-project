@@ -50,7 +50,8 @@ HISTOGRAM OF BIKE RENTALS
 ```{r}
 ggplot(data = bike_data, 
        mapping = aes(x = Rented.Bike.Count)) +
-  geom_histogram()
+  geom_histogram()+
+  theme_minimal()
 ```
 
 Positively Skewed
@@ -259,7 +260,8 @@ bike_data %>%
   geom_smooth( se = FALSE, method = lm, colour = "black") +
   labs(x = "precipitation (mm)",
        y = "Rented Bike Count",
-       title = "Graph of bike rental against precipitation (mm)")
+       title = "Graph of bike rental against precipitation (mm)") +
+  theme_minimal()
 
 ```
 
@@ -291,8 +293,7 @@ bike_precipitation_plot <- bike_data %>%
     y = "Rented Bike Count",
     title = "Relationship between Rentals and Precipitation") +
   theme_minimal() +
-  theme(
-    legend.position = "bottom")
+  theme(legend.position = "bottom")
 
 bike_precipitation_plot
 ```
@@ -457,7 +458,8 @@ bike_data %>%
   labs(
     x = "Date",
     y = "Mean Bikes Rented",
-    title = "Mean Bike Rentals by Day")
+    title = "Mean Bike Rentals by Day") +
+  theme_minimal()
 
 ```
 
@@ -487,8 +489,9 @@ bike_data %>%
   labs(
     x = "Day of the Week",
     y = "Mean Bikes Rented",
-    title = "Average Bike Rentals by Day",
-    subtitle = "Compared Across Seasons")
+    title = "Average Bike Rentals by Day", 
+    subtitle = "Compared Across Seasons") +
+  theme_minimal()
 
 ```
 
@@ -507,14 +510,15 @@ HOURS
 bike_data %>%
   drop_na(Rented.Bike.Count, Hour) %>%
   group_by(Hour, Seasons) %>%
-  summarise(Total_Bikes_Hour = sum(Rented.Bike.Count), .groups = "drop") %>%
-  ggplot(aes(x= Hour, y= Total_Bikes_Hour, fill = Seasons)) +
+  summarise(Mean_Bikes_Hour = mean(Rented.Bike.Count), .groups = "drop") %>%
+  ggplot(aes(x= Hour, y= Mean_Bikes_Hour, fill = Seasons)) +
   geom_col() + 
   labs (
-    x= "Hour of Day", 
+    x= "Mean Hour of Day", 
     y= "Rented Bikes", 
     subtitle = "Segemented by Season", 
-    title =  "Rented Bikes by Hour of the Day")
+    title =  "Rented Bikes by Hour of the Day") +
+  theme_minimal()
 
 ```
 
@@ -545,7 +549,8 @@ bike_data %>%
   labs(
     x = "Month",
     y = "Mean Bikes Rented",
-    title = "Mean Bike Rentals by Month")
+    title = "Mean Bike Rentals by Month") +
+  theme_minimal()
 
 ```
 
@@ -766,10 +771,7 @@ bootstrap_means <- daily_modes %>%
             Mode_Hour,
             size = n(),
             replace = TRUE
-          )
-        )
-      )
-    ),
+ )))),
     .groups = "drop"
   )
 
@@ -836,7 +838,6 @@ boot_hours %>%
   
 #we are 95% confident that the mean time to travel to work is between 8.73 hours and 9.02 hours  
 ```
-
 ```{r}
 max_hours <- bike_data %>%
   group_by(Date) %>%
@@ -860,10 +861,6 @@ boot_hours %>%
   
 #we are 95% confident that the mean time to travel back from work is between 16.83 hours and 17.13 hours  
 ```
-
-
-
-
 ```{r}
 bike_data%>%
   drop_na(Humidity...,Visibility..10m.)%>%
@@ -877,13 +874,9 @@ bike_data%>%
   geom_point(alpha = 0.45)+
   geom_smooth(method=lm,se=FALSE)+
   scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()+
-   labs(
-    x = "Humidity",
-    y = "Bikes Rented",
-    title = "Bike Rnted against Hunidity in different Seasons")
+  theme_bw()
 ```
-
+```
 
 ```{r}
 bike_data%>%
@@ -898,102 +891,7 @@ bike_data%>%
   geom_point(alpha = 0.45)+
   geom_smooth(method=lm,se=FALSE)+
   scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()+
-   labs(
-    x = "Visibility",
-    y = "Bikes Rented",
-    title = "Bike Rnted against Visibility in different Seasons")
-```
-
-```{r}
-bike_data%>%
-  drop_na(Visibility..10m.,Date)%>%
-  
-ggplot(aes(x=Visibility..10m.))+
-         geom_histogram(bins=100)
-```
-
-```{r}
-bike_data%>%
-  drop_na(Humidity...,Date)%>%
-  ggplot(aes(x=Humidity...,fill=Seasons))+
-         geom_histogram(bins=100,alpha = 0.7)+
-  scale_fill_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()+
-  labs(
-    x="Bike Rented",
-    y="Humidity"
-  )
-```
-```{r}
-bike_data%>%
-  drop_na(Temperature.蚓.,Date)%>%
-  
-ggplot(aes(x=Temperature.蚓.,fill=Seasons))+
-         geom_histogram(bins=100,
-                        position="identity",
-                        alpha = 0.5)+
-  labs(
-    x="Temperture",
-    y="count"
-  )
-```
-```{r}
-bike_data%>%
-  drop_na(Wind.speed..m.s.,Visibility..10m.)%>%
-  ggplot(
-    mapping = aes(
-      x=Wind.speed..m.s.,
-      y=Rented.Bike.Count,
-      colour = Seasons
-    )
-  )+
-  geom_point(alpha = 0.5)+
-  geom_smooth(method=lm,se=FALSE)+
-  scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()+
-   labs(
-    x = "Wind Speed",
-    y = "Bikes Rented",
-    title = "Bike Rnted against Wind Speed in different Seasons")
-```
-```{r}
-bike_data%>%
-  drop_na(Solar.Radiation..MJ.m2.,Visibility..10m.)%>%
-  ggplot(
-    mapping = aes(
-      x=Solar.Radiation..MJ.m2.,
-      y=Rented.Bike.Count,
-      colour = Seasons
-    )
-  )+
-  geom_point(alpha = 0.5)+
-  geom_smooth(method=lm,se=FALSE)+
-  scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()+
-   labs(
-    x = "Solar Radiation",
-    y = "Bikes Rented",
-    title = "Bike Rnted against Solar radiation in different Seasons")
-```
-```{r}
-bike_data%>%
-  drop_na(Dew.point.temperature.蚓.,Visibility..10m.)%>%
-  ggplot(
-    mapping = aes(
-      x=Dew.point.temperature.蚓.,
-      y=Rented.Bike.Count,
-      colour = Seasons
-    )
-  )+
-  geom_point(alpha = 0.5)+
-  geom_smooth(method=lm,se=FALSE)+
-  scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()+
-   labs(
-    x = "Dew Point",
-    y = "Bikes Rented",
-    title = "Bike Rnted against Dew Point in different Seasons")
+  theme_bw()
 ```
 
 
