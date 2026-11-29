@@ -877,7 +877,11 @@ bike_data%>%
   geom_point(alpha = 0.45)+
   geom_smooth(method=lm,se=FALSE)+
   scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()
+  theme_bw()+
+   labs(
+    x = "Humidity",
+    y = "Bikes Rented",
+    title = "Bike Rnted against Hunidity in different Seasons")
 ```
 
 
@@ -894,7 +898,11 @@ bike_data%>%
   geom_point(alpha = 0.45)+
   geom_smooth(method=lm,se=FALSE)+
   scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()
+  theme_bw()+
+   labs(
+    x = "Visibility",
+    y = "Bikes Rented",
+    title = "Bike Rnted against Visibility in different Seasons")
 ```
 
 ```{r}
@@ -909,9 +917,13 @@ ggplot(aes(x=Visibility..10m.))+
 bike_data%>%
   drop_na(Humidity...,Date)%>%
   ggplot(aes(x=Humidity...,fill=Seasons))+
-         geom_histogram(bins=100)+
+         geom_histogram(bins=100,alpha = 0.7)+
   scale_fill_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
-  theme_bw()
+  theme_bw()+
+  labs(
+    x="Bike Rented",
+    y="Humidity"
+  )
 ```
 ```{r}
 bike_data%>%
@@ -925,6 +937,63 @@ ggplot(aes(x=Temperature.蚓.,fill=Seasons))+
     x="Temperture",
     y="count"
   )
+```
+```{r}
+bike_data%>%
+  drop_na(Wind.speed..m.s.,Visibility..10m.)%>%
+  ggplot(
+    mapping = aes(
+      x=Wind.speed..m.s.,
+      y=Rented.Bike.Count,
+      colour = Seasons
+    )
+  )+
+  geom_point(alpha = 0.5)+
+  geom_smooth(method=lm,se=FALSE)+
+  scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
+  theme_bw()+
+   labs(
+    x = "Wind Speed",
+    y = "Bikes Rented",
+    title = "Bike Rnted against Wind Speed in different Seasons")
+```
+```{r}
+bike_data%>%
+  drop_na(Solar.Radiation..MJ.m2.,Visibility..10m.)%>%
+  ggplot(
+    mapping = aes(
+      x=Solar.Radiation..MJ.m2.,
+      y=Rented.Bike.Count,
+      colour = Seasons
+    )
+  )+
+  geom_point(alpha = 0.5)+
+  geom_smooth(method=lm,se=FALSE)+
+  scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
+  theme_bw()+
+   labs(
+    x = "Solar Radiation",
+    y = "Bikes Rented",
+    title = "Bike Rnted against Solar radiation in different Seasons")
+```
+```{r}
+bike_data%>%
+  drop_na(Dew.point.temperature.蚓.,Visibility..10m.)%>%
+  ggplot(
+    mapping = aes(
+      x=Dew.point.temperature.蚓.,
+      y=Rented.Bike.Count,
+      colour = Seasons
+    )
+  )+
+  geom_point(alpha = 0.5)+
+  geom_smooth(method=lm,se=FALSE)+
+  scale_color_manual(values = c("Autumn"="#CC4C02","Spring"="#41AB5D","Summer"="#FEC44F","Winter"="#D9D9D9"))+
+  theme_bw()+
+   labs(
+    x = "Dew Point",
+    y = "Bikes Rented",
+    title = "Bike Rnted against Dew Point in different Seasons")
 ```
 
 
