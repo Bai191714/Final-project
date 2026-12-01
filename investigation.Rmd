@@ -43,6 +43,10 @@ bike_data%>%
           quantile(probs = 0.25, Rented.Bike.Count),
           quantile(probs = 0.5, Rented.Bike.Count),
           quantile(probs = 0.75, Rented.Bike.Count))
+
+bike_data%>%
+  filter (Rented.Bike.Count > 2032.75)%>%
+  count()
 ```
 
 HISTOGRAM OF BIKE RENTALS
@@ -51,7 +55,10 @@ HISTOGRAM OF BIKE RENTALS
 ggplot(data = bike_data, 
        mapping = aes(x = Rented.Bike.Count)) +
   geom_histogram()+
-  theme_minimal()
+  theme_minimal() +
+    labs(x = "Rented Bike Count",
+       y = "Count",
+       title = "Visualisation of Rented Bike Count")
 ```
 
 Positively Skewed
@@ -59,8 +66,7 @@ Positively Skewed
 504.5 < 704.602)
 8760 entries
 14 variables
-mean = 704.602
-median = 504.5
+
 IQR = 874.25
 
 High and Low Demand Days
@@ -104,11 +110,6 @@ This causes a significant drop in mean bike rentals inclusive and exclusive of t
 Testing for significance
 
 TESTING 
-
-H0: μ = 729.157
-H1: μ < 729.157
-
-As we have found that this causes a significant change to the mean we will continue by discarding all data points of non-functioning days to remove this confounding variable from other variable investigations. 
 
 ```{r}
 bike_data %>%
@@ -185,6 +186,10 @@ abline(v = observed_difference,
 ```
 
 
+h0: Difference in mean = 0
+h1: Difference in mean > 0
+
+As we have found that teh difference  in the means is outside the range HELP o:
 
 
 
@@ -551,12 +556,11 @@ bike_data %>%
   drop_na(Rented.Bike.Count, Hour) %>%
   group_by(Hour, Seasons) %>%
   summarise(Mean_Bikes_Hour = mean(Rented.Bike.Count), .groups = "drop") %>%
-  ggplot(aes(x= Hour, y= Mean_Bikes_Hour, fill = Seasons)) +
+  ggplot(aes(x= Hour, y= Mean_Bikes_Hour)) +
   geom_col() + 
   labs (
     x= "Mean Hour of Day", 
     y= "Rented Bikes", 
-    subtitle = "Segemented by Season", 
     title =  "Rented Bikes by Hour of the Day") +
   theme_minimal()
 
@@ -771,6 +775,7 @@ Bike_data_rain_lm_interaction <- linear_reg() %>%
     Rented.Bike.Count ~ Temperature.蚓. * Precipitation,
     data = bike_data_rain)
 
+
 tidy(Bike_data_rain_lm_interaction)
 glance(Bike_data_rain_lm_interaction)
 
@@ -805,7 +810,7 @@ bootstrap_means <- daily_modes %>%
   summarise(
     Sample_Means = list(
       replicate(
-        1500,
+        3000,
         mean(
           sample(
             Mode_Hour,
@@ -852,8 +857,11 @@ bootstrap_means %>%
   ) +
   theme_minimal()
 
-
 ```
+
+
+
+
 
 ```{r}
 max_hours <- bike_data %>%
