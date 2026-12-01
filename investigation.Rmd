@@ -341,6 +341,22 @@ bike_data %>%
        title = "Graph of bike rental against precipitation (mm)") +
   theme_minimal()
 
+
+Bike_data_rain_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Rainfall.mm.,
+    data = bike_data)
+
+tidy(Bike_data_rain_lm)
+glance(Bike_data_rain_lm)
+
+Bike_data_snow_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Snowfall..cm.,
+    data = bike_data)
+
+tidy(Bike_data_snow_lm)
+glance(Bike_data_snow_lm)
 ```
 
 rainfall no rainfall logistic regression graph with rent on one axis - number of bike rentals ...
