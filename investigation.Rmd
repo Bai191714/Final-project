@@ -873,6 +873,15 @@ bootstrap_means %>%
   ) +
   theme_minimal()
 
+confidence_results <- bootstrap_means %>%
+  unnest(Sample_Means) %>%
+  group_by(Time_Period) %>%
+  summarize(mean_hour = mean(Sample_Means, na.rm = TRUE),
+            se = sd(Sample_Means, na.rm = TRUE),
+            lower = mean_hour - 1.96 * se,
+            upper = mean_hour + 1.96 * se)
+print(confidence_results)
+
 ```
 
 
