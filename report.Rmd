@@ -32,7 +32,7 @@ library(tidyverse)
 ## Research Question
 
 Describe your research question here. Include why this question might be of interest. 
-
+This research aims to find out the relationship between Seoul bike rentals and different weather elements and propose some suggestions to the government according to the finding to improve the usage of share bikes. As we know, share bikes are good for environment for not burning fossil fuel, and benefit the citizen by reducing the congestion. 
 
 
 
