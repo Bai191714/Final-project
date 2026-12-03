@@ -128,7 +128,14 @@ bike_data %>%
   theme_minimal() +
   theme(legend.position = "bottom")
 ```
+---
+#Bike Rental variations through the day
 
+This graph shows the distribution of bike rentals for each hour of the day.​
+
+It shows two peaks at 8 and 18 o'clock​
+
+---
 ---
 # Layouts
 

@@ -53,7 +53,7 @@ boot_hours %>%
             upper = quantile(stat, 0.975))
 
   
-#we are 95% confident that the mean time to travel to work is between 8.73 hours and 9.02 hours  
+#we are 95% confident that the mean time to travel to work is between 8:44 and 9:01 hours  
 
 ```
 
