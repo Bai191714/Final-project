@@ -92,6 +92,7 @@ This investigation examines Seoul’s bike-sharing system, exploring how weather
 **Our project aims to investigate how temporal and meteorological factors affect Seoul Bike Rentals**
 
 •	Temporal patterns: How do rentals vary by season and time of day?
+
 •	Weather patterns: How are rentals associated with different weather elements?
 
 Ultimately, the investigation seeks to identify patterns that could inform more efficient management of Seoul’s bike-sharing infrastructure.
@@ -109,6 +110,12 @@ This analysis uses a publicly available dataset from the UCI Machine Learning Re
 In addition, we later engineered 2 further binary variables:
 -	Precipitation (No Precipitation, Precipitation), from Rainfall and Snowfall 
 -	Bike Demand (High Demand, Low Demand), from rented bike count
+
+```{r}
+data.frame(
+  Variable = names(bike_data))
+```
+
 
 *Figure 1. Table of Variables*
 
