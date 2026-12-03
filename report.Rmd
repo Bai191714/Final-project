@@ -515,8 +515,6 @@ daily_modes <- bike_data %>%
   ungroup() %>%
   select(Date, Time_Period, Mode_Hour = Hour)
 
-daily_modes
-
 set.seed(1234)
 
 bootstrap_means <- daily_modes %>%
@@ -542,8 +540,6 @@ bootstrap_summary <- bootstrap_means %>%
   ) %>%
   ungroup()
 
-bootstrap_summary
-
 bootstrap_summary <- bootstrap_summary %>%
   mutate(
     Lower_CI = Mean_of_Sample_Means -
@@ -552,8 +548,6 @@ bootstrap_summary <- bootstrap_summary %>%
     Upper_CI = Mean_of_Sample_Means +
       1.96 * SD_of_Sample_Means
   )
-
-bootstrap_summary
 
 bootstrap_means %>%
   unnest(Sample_Means) %>%
@@ -662,8 +656,6 @@ bike_data_rent_pred <- bind_cols(
   bike_data_rent_pred
 )
 
-glimpse(bike_data_rent_pred)
-
 bike_data_rent_roc <- bike_data_rent_pred %>%
   roc_curve(
     truth = Demand,
@@ -752,8 +744,6 @@ bike_data_rent_pred <- bind_cols(
   Bike_data_rent_test %>% select(Demand),
   bike_data_rent_pred
 )
-
-glimpse(bike_data_rent_pred)
 
 bike_data_rent_roc <- bike_data_rent_pred %>%
   roc_curve(
