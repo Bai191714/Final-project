@@ -4,7 +4,7 @@ author: "by Team-Name: User1, User2, User3, User4 & User5"
 date: "`r Sys.Date()`"
 output: html_document
 ---
-```{r setup, echo= FALSE}
+```{r setup, include = FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 
 library(tidyverse)
@@ -15,11 +15,11 @@ library(broom)
 library(purrr)
 ```
 
-```{r, echo = FALSE}
+```{r, include = FALSE}
 bike_data <- read.csv("SeoulBikeData.csv")
 ```
 
-```{r, echo = FALSE}
+```{r, include = FALSE}
 names(bike_data)
 ```
 
@@ -826,7 +826,7 @@ Our investigation aimed to ensure responsible, transparent and ethical use of da
 In future if we had more time we would have liked to
 
 
-
+## References
 
 
 
