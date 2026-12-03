@@ -1,7 +1,7 @@
 ---
-title: "Presentation title"
-subtitle: "Presentation subtitle (if any)"
-author: "Team name <br> Names of team members"
+title: "Seoul Bike Rental"
+subtitle:
+author: "Team name <br> Hannah, Suyan,Lzzy,Jinning "
 institute: "University of Edinburgh"
 date: "`r Sys.Date()`"
 output:
@@ -31,6 +31,7 @@ library(tidymodels)
 library(palmerpenguins)
 library(knitr)
 library(xaringanthemer)
+
 ```
 
 ```{r setup, include=FALSE}
@@ -40,7 +41,7 @@ knitr::opts_chunk$set(fig.retina = 3, dpi = 300, fig.width = 6, fig.asp = 0.618,
 
 ```{r load-data, include=FALSE}
 # Load your data here
-
+bike_data <- read.csv("SeoulBikeData.csv")
 ```
 
 ```{r include=FALSE}
@@ -54,7 +55,7 @@ style_xaringan(
 class: center, middle
 
 ## A statement of the overall goal / research question
-
+This research aims to find out the relationship between Seoul bike rentals and different weather elements and propose some suggestions to the government according to the finding to improve the usage of share bikes.
 ---
 
 class: inverse, center, middle

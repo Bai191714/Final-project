@@ -4,28 +4,23 @@ author: "by Team-Name: User1, User2, User3, User4 & User5"
 date: "`r Sys.Date()`"
 output: html_document
 ---
-
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-```
 
-
-```{r load-lib, include = FALSE}
 library(tidyverse)
-# Add any other libraries here
-
-
-
+library(ggplot2)
+library(tidymodels)
+library(knitr)
+library(broom)
+library(purrr)
 ```
 
+```{r, include = FALSE}
+bike_data <- read.csv("SeoulBikeData.csv")
+```
 
-```{r load-data, include=FALSE}
-# load your data here and any pre-processing/cleaning 
-#  that you need for your report.
-
-
-
-
+```{r, include = FALSE}
+names(bike_data)
 ```
 
 
@@ -74,5 +69,765 @@ Make sure to hide your code with  `echo = FALSE` unless the point you are trying
 ## References
 
 List any references here. You should, at a minimum, list your data source.
+
+
+
+
+
+## Background Information:
+
+**Seoul Climate**
+
+Seoul, the capital of South Korea, is located in Northeast Asia at approximately 37°N and 127°E, near the Yellow Sea. Its climate experiences four distinct seasons, with hot, humid summers and cold, dry winters, creating varying conditions for cycling throughout the year.
+
+**Seoul Bike Rentals**
+
+To promote sustainable transport, Seoul introduced a public bicycle-sharing system, with rental stations situated near popular pedestrian areas, including subway stations, bus stops and residential complexes. Rentals cost ₩1,000 (£0.57) per hour and are available to users aged 13 and above. The scheme aims to reduce traffic congestion and air pollution while improving public health and quality of life
+
+## Introduction:
+
+Urbanisation has increased the importance of sustainable transport systems in reducing traffic congestion, air pollution and carbon emissions. Bike-sharing schemes offer an alternative to motorised transport, although their effectiveness depends on the availability of bicycles when and where demand is highest.
+This investigation examines Seoul’s bike-sharing system, exploring how weather conditions and temporal factors influence hourly bicycle rental demand. Understanding these relationships could help the Seoul government identify periods of particularly high or low demand, allowing for more effective resource allocation and potentially reducing unnecessary operational costs.
+
+**Our project aims to investigate how temporal and meteorological factors affect Seoul Bike Rentals**
+
+•	Temporal patterns: How do rentals vary by season and time of day?
+•	Weather patterns: How are rentals associated with different weather elements?
+
+Ultimately, the investigation seeks to identify patterns that could inform more efficient management of Seoul’s bike-sharing infrastructure.
+
+## Limitations and Assumptions:
+
+This investigation identifies associations rather than causation; therefore, observed reductions in rentals cannot necessarily be attributed directly to individual weather or time factors. Unobserved confounding variables, including demographics, journey purpose, rental duration and alternative transport availability, may also influence demand. Further research incorporating questionnaires or individual-level rental data could help investigate these relationships.
+
+Furthermore, the dataset covers only 365 days between November 2017 and December 2018. Consequently, its findings may not represent longer-term trends, more recent cycling behaviour, or other geographical locations. We also assume that rental counts and weather measurements were recorded consistently and accurately. Finally, the linear regression models assume sufficiently linear relationships, although actual cycling behaviour may be more complex. Consecutive hourly observations may also be correlated, potentially affecting statistical inference.
+
+## The Dataset:
+
+This analysis uses a publicly available dataset from the UCI Machine Learning Repository. Our data set contains 14 variables The dataset consists of 8760 entries over 365 days, between December 2017 and November 2018. The Primary Response Variable is Rented Bike Count and the dataset contains 13 Explanatory Variables including 8 Numerical Meteorological Variables (Temperature, Humidity, Wind Speed, Visibility, etc…), 3 Qualitative temporal Variables (Holidays, Seasons, Functioning Days) and 2 Further Temporal Variables (Date and Hour of Day).
+
+In addition, we later engineered 2 further binary variables:
+-	Precipitation (No Precipitation, Precipitation), from Rainfall and Snowfall 
+-	Bike Demand (High Demand, Low Demand), from rented bike count
+
+*Figure 1. Table of Variables*
+
+## Methodology:
+
+Our analysis uses the Tidyverse framework in R to clean, transform and analyse 365 days of Seoul bike rental and weather data. We explored temporal and meteorological variables through visualisations and exploratory statistics, selected key variables for further analysis, and applied predictive modelling to identify significant rental patterns and reductions. Finally, we presented our findings, alongside ethical considerations and reflections, to inform the Seoul Metropolitan Government.
+
+## Exploratory Data Analysis (EDA):
+
+**Context**
+
+**Rented Bike Count**
+
+```{r, echo = FALSE}
+bike_data%>%
+  summarise( 
+          min_rent = min(Rented.Bike.Count),
+          avg_rent = mean(Rented.Bike.Count, na.rm= TRUE),
+          med_rent = median(Rented.Bike.Count),
+          max_rent = max(Rented.Bike.Count),
+          sd_rent = sd(Rented.Bike.Count),
+          iqr_rent = IQR(Rented.Bike.Count),
+          quantile(probs = 0.25, Rented.Bike.Count),
+          quantile(probs = 0.5, Rented.Bike.Count),
+          quantile(probs = 0.75, Rented.Bike.Count))
+
+bike_data%>%
+  filter (Rented.Bike.Count > 2032.75)%>%
+  count()
+```
+
+
+```{r, echo = FALSE}
+ggplot(data = bike_data, 
+       mapping = aes(x = Rented.Bike.Count)) +
+  geom_histogram(color = "black", fill = "grey")+
+  theme_minimal() +
+    labs(x = "Rented Bike Count",
+       y = "Count",
+       title = "Histogram of Rented Bike Count")
+```
+
+
+*Figure 2. Histogram of Bike Rentals*
+
+The histogram reveals a positively skewed, non-normal distribution, of the response variable ‘Rented Bike Count’ with the mean (704.602) exceeding the median (504.5). High variability (SD = 644.9975; IQR = 874.25) reflects fluctuating hourly demand. Furthermore, 448 observations (5.1%) exceed the upper outlier threshold of 2032.75 rentals, warranting investigation of temporal and meteorological influences.
+
+**Functioning days**
+
+```{r, echo = FALSE}
+bike_data %>%
+  count(Functioning.Day)
+
+bike_data %>%
+  group_by(Functioning.Day)%>%
+  summarise(mean_func = mean(Rented.Bike.Count, na.rm = TRUE))
+
+bike_data %>%
+  drop_na(Rented.Bike.Count, Functioning.Day) %>%
+  ggplot(aes(x = Functioning.Day, fill = Functioning.Day)) +
+  scale_fill_manual(values = c("No" = "darkgray",
+                               "Yes" = "lightgray")) +
+  geom_bar(colour = "black") +
+  labs(x = "Functioning Day",
+       y = "Bike Renting Day Count",
+       title = "Relationship between Rental and Functioning Day") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+*Figure 3. Functioning Days*
+
+Across 2017–2018, 295 non-functioning hours (3.36% of the year, equivalent to 12.3 days) were recorded. These zero-rental periods reduce the overall mean hourly rentals from 729.157 (functioning hours only) to 704.602, demonstrating their significant impact on overall rental demand. 
+
+The Seoul government therefore would be advised to reduce the amount of time of which the bikes are non-functioning to increase average rental bike count throughout the year or choosing times of predicted low rentals e.g. during rain for non functioning days to take place.
+
+**Research Question 1: Temporal patterns: How do rentals vary by season and time of day?**
+
+**Hourly rentals**
+
+```{r, echo = FALSE}
+
+bike_data %>%
+  drop_na(Rented.Bike.Count, Hour) %>%
+  group_by(Hour) %>%
+  summarise(Mean_Bikes_Hour = mean(Rented.Bike.Count), .groups = "drop") %>%
+  ggplot(aes(x= Hour, y= Mean_Bikes_Hour)) +
+  geom_col(fill = "gray", colour = "black") + 
+  labs (
+    x= "Mean Hour of Day", 
+    y= "Rented Bike Count", 
+    title =  "Rented Bikes by Hour of the Day") +
+  theme_minimal()
+
+```
+
+*Figure 4. Hours of peak demand*
+
+This graph shows two peaks in 8 and 18 o'clock which are the rush hours during the weekdays, with lowest points at 4 and 5 am. Therefore, government can put more and less share bikes during these periods. This rental fluctuation can perhaps be linked with renter occupations-for example commuters going to and from work during peak times.
+
+This can be seen further through the holiday graph that shows there are higher proportions of rentals on non-holidays suggesting that it is commuters and high school students may use them most often (mean difference). However, the considerable proportion of outliers(above max) could also indicate that some holidays create higher demand, perhaps indicating the government should campaign for greater use in holidays, or even among different demographics.
+
+```{r, echo = FALSE}
+bike_data %>%
+  drop_na(Rented.Bike.Count, Holiday) %>%
+  ggplot(aes(x = Holiday, y = Rented.Bike.Count)) +
+  geom_boxplot(color = "black",
+               fill = "grey", 
+               outlier.shape = 4) +
+  labs(x = "Holiday",
+       y = "Rented Bike Count",
+       title = "Relaionship between Rental and Holidays") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+*Figure 5. Bike rental variations due to holidays*
+
+**Research Question 2: Meteorological Patterns: How are rentals associated with different weather elements?**
+
+**Seasonal Comparisons**
+
+```{r, echo = FALSE}
+bike_data %>%
+  drop_na(Rented.Bike.Count, Seasons) %>%
+  ggplot(aes(x = Seasons, y = Rented.Bike.Count, fill = Seasons)) +
+  geom_violin() +
+  scale_fill_manual(values = c("Autumn" = "orange",
+                               "Spring" = "lightgreen",
+                               "Summer" = "lightyellow",
+                               "Winter" = "lightblue")) +
+  geom_boxplot(width = 0.1,
+               fill = "grey",
+               color = "black",
+               outlier.shape = 4) +
+  labs(x = "Seasons",
+       y = "Rented Bike Count",
+       title = "Relationship between Rental and Seasons") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+*Figure 6. Bike Rental variation due to seasons*
+
+To visualise how season affects rental count, we plotted each season against the bike rental count. Through a histogram and box plot. This shows a clear trend: drivers with higher rental rates occur in summer and worse in winter. Based upon our found statistics and box plot it can be seen that the median bike rental in summer (905.5) appears much higher than the rest of the seasons especially the winter which bike rental is less than a quarter median of the summer (203.0 rentals per hour). Among nearly all the figures, the bike rental statistics in summer appear the highest (max = 3556), and the winter is always the least, yet it should be noted that autumn has the largest interquartile range (955.75), suggesting greater variation in rentals likely due to its characteristic polar weather patterns. This may be correlated with weather factors associated with the seasons that we shall explore later.
+
+```{r, echo = FALSE}
+bike_data%>%
+  group_by(Seasons)%>%
+  summarise( 
+          min_rent = min(Rented.Bike.Count),
+          avg_rent = mean(Rented.Bike.Count, na.rm= TRUE),
+          med_rent = median(Rented.Bike.Count),
+          max_rent = max(Rented.Bike.Count),
+          sd_rent = sd(Rented.Bike.Count),
+          quantile(probs = 0.25, Rented.Bike.Count),
+          quantile(probs = 0.5, Rented.Bike.Count),
+          quantile(probs = 0.75, Rented.Bike.Count),
+          IQR(Rented.Bike.Count, na.rm = FALSE))
+```
+
+*Figure 8. Seasonal Rental Statistics*
+
+**Interpretation of density plot**
+
+```{r, echo = FALSE}
+bike_data %>%
+  drop_na(Rented.Bike.Count, Seasons) %>%
+  ggplot(aes(x = Rented.Bike.Count, fill = Seasons)) +
+  geom_density(alpha = 0.4) +
+  scale_fill_manual(values = c("Autumn" = "orange",
+                               "Spring" = "lightgreen",
+                               "Summer" = "lightyellow",
+                               "Winter" = "lightblue")) +
+  labs(
+    title = "Distribution of Rented Bike Count by Season",
+    x = "Rented Bike Count",
+    y = "Density"
+  ) +
+  theme_minimal()
+```
+*Figure 9. Density Plot of Rentals by Seasons*
+
+```{r, echo = FALSE}
+  bike_data%>%
+  filter (Rented.Bike.Count > 2032.75)%>%
+  ggplot(aes(x = Rented.Bike.Count, fill = Seasons)) +
+  geom_density(alpha = 0.4) +
+  scale_fill_manual(values = c("Autumn" = "orange",
+                               "Spring" = "lightgreen",
+                               "Summer" = "lightyellow",
+                               "Winter" = "lightblue")) +
+  labs(
+    title = "Distribution of Rented Bike Count by Season",
+    x = "Rented Bike Count",
+    y = "Density"
+  ) +
+  theme_minimal()
+```
+
+*Figure 9. Density Plot of Rentals by Seasons (outliers)*
+
+Seasonal weather in Seoul changes immensely throughout the year so we must examine the weather factors that might contribute to this stark difference between rental seasons more.
+
+**Weather Correlations through simple linear regression models and visualisations:**
+
+```{r, echo = FALSE}
+
+Bike_data_temp_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Temperature.蚓.,
+    data = bike_data)
+
+Bike_data_dew_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Dew.point.temperature.蚓.,
+    data = bike_data)
+
+Bike_data_wind_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Wind.speed..m.s.,
+    data = bike_data)
+
+Bike_data_hum_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Humidity...,
+    data = bike_data)
+
+Bike_data_vis_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Visibility..10m.,
+    data = bike_data)
+
+Bike_data_solar_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Solar.Radiation..MJ.m2.,
+    data = bike_data)
+
+Bike_data_rain_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Rainfall.mm.,
+    data = bike_data)
+
+Bike_data_snow_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Snowfall..cm.,
+    data = bike_data)
+
+models <- list(
+  Temperature = Bike_data_temp_lm,
+  Dew_Point = Bike_data_dew_lm,
+  Wind_Speed = Bike_data_wind_lm,
+  Humidity = Bike_data_hum_lm,
+  Visibility = Bike_data_vis_lm,
+  Solar_Radiation = Bike_data_solar_lm,
+  Rainfall = Bike_data_rain_lm,
+  Snowfall = Bike_data_snow_lm
+)
+
+coefficient_table <- map_dfr(
+  models,
+  tidy,
+  .id = "Weather Variable"
+) %>%
+  select(
+    `Weather Variable`,
+    estimate,
+    std.error,
+    statistic,
+    p.value
+  ) %>%
+  rename(
+    `Coefficient` = estimate,
+    `Standard Error` = std.error,
+    `t-value` = statistic,
+    `P-value` = p.value
+  )
+
+coefficient_table
+
+model_table <- map_dfr(
+  models,
+  glance,
+  .id = "Weather Variable"
+) %>%
+  select(
+    `Weather Variable`,
+    r.squared,
+    adj.r.squared,
+    sigma,
+    AIC
+  ) %>%
+  rename(
+    `R-squared` = r.squared,
+    `Adjusted R-squared` = adj.r.squared,
+    `Residual Standard Error` = sigma
+  )
+
+model_table
+
+```
+
+*Figure. 10 Table of Linear Correlation*
+
+We investigated a simple linear regression relationship between bike rental count and each weather factor to determine the strongest linear relationships between the variables. Although each regression explains only a small fraction of variance (low R² scores due to high data spread), they hint at meaningful associations between these environmental factors and overall bike rental demand.
+
+For example, temperature produces the strongest explanatory power of these individual models with 29% of variation in rentals explained. However, none individually can explain them wholly. Based upon the R^2 values we are choosing to focus on Temperature and Solar Radiation.
+
+```{r, echo = FALSE}
+bike_data %>%
+  drop_na(Rented.Bike.Count, Wind.speed..m.s.) %>%
+  ggplot(mapping = aes(x = Wind.speed..m.s., y = Rented.Bike.Count)) +
+  geom_point(color = "lightblue",
+             alpha = 0.4) +
+  geom_smooth(method = "lm", se = FALSE, colour = "black") +
+  labs(x = "Wind Speed (m/s)",
+       y = "Rented Bike Count",
+       title = "Graph of bike rental against wind speed (m/s)") +
+  theme_minimal()
+
+Bike_data_wind_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Wind.speed..m.s.,
+    data = bike_data)
+
+```
+
+*Figure. 11 Linear Regression Visualisation of Rented Bike Count against Wind Speed*
+
+```{r, echo = FALSE}
+bike_data %>%
+  drop_na(Rented.Bike.Count, Temperature.蚓.) %>%
+  ggplot(mapping = aes(x = Temperature.蚓., y = Rented.Bike.Count)) +
+  geom_point(alpha = 0.5, size = 1, color = "orange") +
+  geom_smooth(method = lm, se = FALSE, colour = "black") +
+  labs(x = "Temperature",
+       y = "Rented Bike Count",
+       title = "Relationship between Rental and Temperature") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+Bike_data_temp_lm <- linear_reg() %>%
+  set_engine("lm") %>%
+  fit(Rented.Bike.Count ~ Temperature.蚓.,
+    data = bike_data)
+
+```
+
+*Figure. 12 Linear Regression Visualisation of Rented Bike Count against Temperature*
+
+The difference in the strength of weather variable relationships varies greatly for the highest and lowest r^2 values, as seen between wind speed 1.46% and temperature 29.0%.
+
+**Creating the Precipitation variable**
+
+Due to the high number of 0s we combined and categorised rainfall and snowfall into a single binary variable: precipitation and no precipitation. Producing a strong visualisation between the two on the box plot. As can be seen, the average rebutted bike count for days with no precipitation (768.4 rented bike count to 95.29 bikes), the median is also much higher 606 to 61.5. And the IQR as well 887, 109.25. This gives a strong indication that bikes are significantly less frequented on days with rain or snow fall.
+
+```{r, echo = FALSE}
+bike_data <- bike_data %>%
+  mutate(
+    Precipitation = case_when(
+      Rainfall.mm. > 0 | Snowfall..cm. > 0 ~ "Precipitation",
+      TRUE ~ "No Precipitation"),
+    Precipitation = factor(
+      Precipitation,
+      levels = c("No Precipitation", "Precipitation")))
+
+bike_precipitation_plot <- bike_data %>%
+  ggplot(aes(
+    x = Precipitation,
+    y = Rented.Bike.Count)) +
+  geom_boxplot(
+    color = "black",
+    fill = "gray", 
+    outlier.shape = 4) +
+  labs(
+    x = "Precipitation",
+    y = "Rented Bike Count",
+    title = "Relationship between Rentals and Precipitation") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+bike_precipitation_plot
+```
+
+*Figure 13. Box plot of Precipitation and Rented Bike count*
+
+## Central investigation/ Further Analysis / Predictive Modelling:
+
+**Research Question 1: Temporal patterns: How do rentals vary by season and time of day?**
+
+**Mode Rental Hours**
+
+```{r, echo = FALSE}
+daily_modes <- bike_data %>%
+  mutate(
+    Time_Period = if_else(Hour < 12, "AM", "PM")
+  ) %>%
+  group_by(Date, Time_Period) %>%
+  slice_max(
+    order_by = Rented.Bike.Count,
+    n = 1,
+    with_ties = FALSE
+  ) %>%
+  ungroup() %>%
+  select(Date, Time_Period, Mode_Hour = Hour)
+
+daily_modes
+
+set.seed(1234)
+
+bootstrap_means <- daily_modes %>%
+  group_by(Time_Period) %>%
+  summarise(
+    Sample_Means = list(
+      replicate(
+        3000,
+        mean(
+          sample(
+            Mode_Hour,
+            size = n(),
+            replace = TRUE
+ )))),
+    .groups = "drop"
+  )
+
+bootstrap_summary <- bootstrap_means %>%
+  rowwise() %>%
+  mutate(
+    Mean_of_Sample_Means = mean(Sample_Means),
+    SD_of_Sample_Means = sd(Sample_Means)
+  ) %>%
+  ungroup()
+
+bootstrap_summary
+
+bootstrap_summary <- bootstrap_summary %>%
+  mutate(
+    Lower_CI = Mean_of_Sample_Means -
+      1.96 * SD_of_Sample_Means,
+
+    Upper_CI = Mean_of_Sample_Means +
+      1.96 * SD_of_Sample_Means
+  )
+
+bootstrap_summary
+
+bootstrap_means %>%
+  unnest(Sample_Means) %>%
+  ggplot(aes(x = Sample_Means)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    bins = 50
+  ) +
+  geom_density(linewidth = 1, colour = "black") +
+  facet_wrap(~Time_Period, scales = "free") +
+  labs(
+    title = "Sampling Distribution of Mean Peak Rental Hours",
+    x = "Mean Peak Rental Hour",
+    y = "Density"
+  ) +
+  theme_minimal()
+
+confidence_results <- bootstrap_means %>%
+  unnest(Sample_Means) %>%
+  group_by(Time_Period) %>%
+  summarize(mean_hour = mean(Sample_Means, na.rm = TRUE),
+            se = sd(Sample_Means, na.rm = TRUE),
+            lower = mean_hour - 1.96 * se,
+            upper = mean_hour + 1.96 * se)
+print(confidence_results)
+
+```
+
+*Figure. 14 Mode Rental Hour Normal Distribution Curve*
+
+We aimed to explore further peak Bike Rental Times Before and After 12pm, to find peak times for commuters and the public, so the government can provide enough bikes during this period and anticipate congestion. We utilised a bootstrapping system and the CLT to produce a normal distribution curve of the Sample means of 1500 mode sample groups, from the 8760 pieces of data collected.
+
+The mean morning time for peak bike rentals is 06:57 with a standard deviation of 12 mins, and the mean afternoon time is 17:24 with a standard deviation of 6 minutes. These results suggest the main users of the bikes are most likely commuters or schoolchildren, however bikes are only available for rental to those above 12 years old. This is also supported by the bike rentals being lower on holidays.
+
+Perhaps the Seoul Government, to increase rentals, should target promotions towards those outside the working population to broaden the demographic of users and times.
+
+**Research Question 2: Meteorological Patterns: How are rentals associated with different weather elements?**
+
+**Model selection and development**
+
+Our target variable was binary, classifying hourly bike rentals as either 'High Demand' or 'Low Demand', based on whether rentals exceeded the dataset median of 504.5. We chose the median rather than the mean because our rental data was positively skewed, with occasional peaks in demand pulling the mean upwards. The median therefore provides a more robust measure of typical hourly demand.
+
+Based on our exploratory analysis, we selected temperature, precipitation and solar radiation as explanatory variables, alongside season in our extended model. Given the binary nature of our response variable, we used logistic regression to estimate the probability of high or low demand.
+We split the data into 75% training data and 25% testing data. Categorical predictors, such as precipitation and season, were converted into indicator (dummy) variables within our modelling workflow.
+
+```{r, echo = FALSE}
+bike_data_rent <- bike_data %>%
+  select(
+    Temperature.蚓.,
+    Rainfall.mm.,
+    Snowfall..cm.,
+    Rented.Bike.Count,
+    Solar.Radiation..MJ.m2.) %>%
+  drop_na()
+
+bike_data_rent <- bike_data_rent %>%
+  mutate(
+    Precipitation = case_when(
+      Rainfall.mm. > 0 | Snowfall..cm. > 0 ~ "Precipitation",
+      TRUE ~ "No Precipitation"),
+    Precipitation = factor(
+      Precipitation,
+      levels = c("No Precipitation", "Precipitation")))%>%
+  mutate(
+    Demand = case_when(
+      Rented.Bike.Count > median(Rented.Bike.Count) ~ "HighDemand",
+      TRUE ~ "LowDemand"),
+    Demand = factor(
+      Demand,
+      levels = c("LowDemand", "HighDemand")))
+
+
+set.seed(1234)
+
+Bike_data_rent_split <- initial_split(bike_data_rent)
+Bike_data_rent_train <- training(Bike_data_rent_split)
+Bike_data_rent_test  <- testing(Bike_data_rent_split)
+
+Bike_data_rent_rec <- recipe(
+  Demand ~ Temperature.蚓. + Precipitation + Solar.Radiation..MJ.m2.,
+  data = Bike_data_rent_train
+)%>%
+  step_dummy(all_nominal(), -all_outcomes())
+
+Bike_data_rent_mod <- logistic_reg() %>%
+  set_engine("glm")
+
+Bike_data_rent_wflow <- workflow() %>%
+  add_model(Bike_data_rent_mod) %>%
+  add_recipe(Bike_data_rent_rec)
+
+Bike_data_rent_fit <- Bike_data_rent_wflow %>%
+  fit(data = Bike_data_rent_train)
+
+tidy(Bike_data_rent_fit)
+glance(Bike_data_rent_fit)
+
+bike_data_rent_pred <- predict(
+  Bike_data_rent_fit,
+  Bike_data_rent_test,
+  type = "prob"
+)
+
+bike_data_rent_pred <- bind_cols(
+  Bike_data_rent_test %>% select(Demand),
+  bike_data_rent_pred
+)
+
+glimpse(bike_data_rent_pred)
+
+bike_data_rent_roc <- bike_data_rent_pred %>%
+  roc_curve(
+    truth = Demand,
+    .pred_HighDemand,
+    event_level = "second"
+  )
+
+autoplot(bike_data_rent_roc) +
+  labs(
+    title = "ROC Curve - Logistic Regression Model 1",
+    x = "1 - Specificity (False Positive Rate)",
+    y = "Sensitivity (True Positive Rate)"
+  ) +
+  theme_minimal()
+
+bike_data_rent_auc <- bike_data_rent_pred %>%
+  roc_auc(
+        truth = Demand,
+    .pred_HighDemand,
+    event_level = "second")
+bike_data_rent_auc
+
+```
+
+*Figure. 15 ROC curve*
+
+```{r, echo = FALSE}
+bike_data_rent <- bike_data %>%
+  select(
+    Temperature.蚓.,
+    Rainfall.mm.,
+    Snowfall..cm.,
+    Rented.Bike.Count,
+    Solar.Radiation..MJ.m2.,
+    Seasons) %>%
+  drop_na()
+
+bike_data_rent <- bike_data_rent %>%
+  mutate(
+    Precipitation = case_when(
+      Rainfall.mm. > 0 | Snowfall..cm. > 0 ~ "Precipitation",
+      TRUE ~ "No Precipitation"),
+    Precipitation = factor(
+      Precipitation,
+      levels = c("No Precipitation", "Precipitation")))%>%
+  mutate(
+    Demand = case_when(
+      Rented.Bike.Count > median(Rented.Bike.Count) ~ "HighDemand",
+      TRUE ~ "LowDemand"),
+    Demand = factor(
+      Demand,
+      levels = c("LowDemand", "HighDemand")))
+
+set.seed(1234)
+
+Bike_data_rent_split <- initial_split(bike_data_rent)
+Bike_data_rent_train <- training(Bike_data_rent_split)
+Bike_data_rent_test  <- testing(Bike_data_rent_split)
+
+Bike_data_rent_rec <- recipe(
+  Demand ~ Temperature.蚓. + Precipitation + Solar.Radiation..MJ.m2. + Seasons,
+  data = Bike_data_rent_train
+)%>%
+  step_dummy(all_nominal(), -all_outcomes())
+
+Bike_data_rent_mod <- logistic_reg() %>%
+  set_engine("glm")
+
+Bike_data_rent_wflow <- workflow() %>%
+  add_model(Bike_data_rent_mod) %>%
+  add_recipe(Bike_data_rent_rec)
+
+Bike_data_rent_fit <- Bike_data_rent_wflow %>%
+  fit(data = Bike_data_rent_train)
+
+tidy(Bike_data_rent_fit)
+glance(Bike_data_rent_fit)
+
+bike_data_rent_pred <- predict(
+  Bike_data_rent_fit,
+  Bike_data_rent_test,
+  type = "prob"
+)
+
+bike_data_rent_pred <- bind_cols(
+  Bike_data_rent_test %>% select(Demand),
+  bike_data_rent_pred
+)
+
+glimpse(bike_data_rent_pred)
+
+bike_data_rent_roc <- bike_data_rent_pred %>%
+  roc_curve(
+    truth = Demand,
+    .pred_HighDemand,
+    event_level = "second"
+  )
+
+autoplot(bike_data_rent_roc) +
+  labs(
+    title = "ROC Curve - Logistic Regression Model 1",
+    x = "1 - Specificity (False Positive Rate)",
+    y = "Sensitivity (True Positive Rate)"
+  ) +
+  theme_minimal()
+
+bike_data_rent_auc <- bike_data_rent_pred %>%
+  roc_auc(
+        truth = Demand,
+    .pred_HighDemand,
+    event_level = "second")
+bike_data_rent_auc
+
+```
+
+*Figure. 16 ROC curve of Rental Demand predictions (inclusive of season)*
+
+**Model interpretation**
+
+Baseline…
+-	Precipitation
+-	Temperature
+-	Seasons 
+-	Solar radiation
+
+**Predictions and model evaluation**
+
+We evaluated our model using a Receiver Operating Characteristic (ROC) curve and its Area Under the Curve (AUC). Our model, incorporating temperature, precipitation, solar radiation and season, achieved an AUC of 0.897. This indicates strong discriminatory performance, meaning the model can generally distinguish between high- and low-demand observations considerably better than random classification (AUC = 0.5).
+
+To investigate the importance of season, we also fitted a model using weather variables alone. This achieved an AUC of 0.886, only marginally lower than the full model (0.897). This suggests that weather variables already provide substantial predictive information, while including season offers a relatively small additional improvement.
+
+Overall, our findings suggest that weather data could be useful for anticipating changes in hourly bike rental demand. However, the relatively small improvement from including season means its additional predictive contribution should not be overstated.
+
+How this links with the question
+…
+
+**Limitations and considerations**
+
+Our classification threshold was based on the dataset median, rather than an externally established definition of high demand. Consequently, high demand represents above-median hourly rentals, rather than necessarily indicating operationally significant demand.
+Furthermore, weather and seasonal variables are closely related, making it difficult to isolate their individual contributions. Our model also assumes that relationships between predictors and demand remain consistent over time, which may not hold under changing weather patterns or rental behaviour, in following years as this would be extrapolation.
+
+Finally, our model identifies associations rather than causation. Its performance should therefore be reassessed using additional data to establish whether its predictions generalise beyond the period studied.
+
+
+## Summary of Findings and Conclusions: Our humble suggestions to the Seoul government **
+
+
+
+
+## Ethics + Reflections
+Our investigation aimed to ensure responsible, transparent and ethical use of data, focusing on the following principles:
+1. Transparency and Data Literacy: We aimed to present our methods, findings, assumptions and limitations clearly, using meaningful visualisations to minimise misinterpretation.
+2. Privacy and Anonymity: The dataset contains largely anonymous, aggregated information about bike rentals, weather and time, without personally identifiable information about individual renters. This follows the principles of data minimisation and privacy protection.
+3. Societal Benefit: Our research aims to help Seoul identify patterns in bike usage and areas of reduced activity, potentially supporting policies that create a cleaner, healthier and less congested city.
+4. Trustworthiness and Reproducibility: We prioritised transparent methodology and clear documentation, allowing our analysis to be independently understood, checked and reproduced, while minimising reliance on AI in our reasoning and decision-making.
+5. Data Representativeness and Bias: Although the dataset covers all recorded bike rentals in Seoul over one year, limitations remain. Aggregation may conceal differences between demographic groups or geographical areas (e.g. tourists versus residents). Furthermore, external factors such as COVID-19, climate change and unobserved confounding variables may affect rental patterns and limit generalisability.
+6. Limitations and External Validity: Using only one year of data restricts our ability to identify long-term trends or account for unusual events. Consequently, our findings may not be fully generalisable to other years, populations or circumstances.
+7. Legal and Copyright Compliance: We used publicly available data from the UCI Machine Learning Repository, adhering to its Creative Commons Attribution 4.0 (CC BY 4.0) licence by appropriately crediting the original creator.
+
+In future if we had more time we would have liked to
+
+
+## References
+
+
 
 
