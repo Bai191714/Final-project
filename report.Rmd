@@ -587,7 +587,8 @@ print(confidence_results)
 
 We aimed to explore further peak Bike Rental Times Before and After 12pm, to find peak times for commuters and the public, so the government can provide enough bikes during this period and anticipate congestion. We utilised a bootstrapping system and the CLT to produce a normal distribution curve of the Sample means of 1500 mode sample groups, from the 8760 pieces of data collected.
 
-The mean morning time for peak bike rentals is 06:57 with a standard deviation of 12 mins, and the mean afternoon time is 17:24 with a standard deviation of 6 minutes. These results suggest the main users of the bikes are most likely commuters or schoolchildren, however bikes are only available for rental to those above 12 years old. This is also supported by the bike rentals being lower on holidays.
+We are 95% confident that the mean morning time for peak bike rentals is 06:57 with a standard deviation of 12 mins, and the mean afternoon time is 17:24 with a standard deviation of 6 minutes. These results suggest the main users of the bikes are most likely commuters or schoolchildren, however bikes are only available for rental to those above 12 years old. This is also supported by the bike rentals being lower on holidays.
+
 
 Perhaps the Seoul Government, to increase rentals, should target promotions towards those outside the working population to broaden the demographic of users and times.
 
