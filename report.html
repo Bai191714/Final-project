@@ -437,8 +437,9 @@ particularly high or low demand, allowing for more effective resource
 allocation and potentially reducing unnecessary operational costs.</p>
 <p><strong>Our project aims to investigate how temporal and
 meteorological factors affect Seoul Bike Rentals</strong></p>
-<p>• Temporal patterns: How do rentals vary by season and time of day? •
-Weather patterns: How are rentals associated with different weather
+<p>• Temporal patterns: How do rentals vary by season and time of
+day?</p>
+<p>• Weather patterns: How are rentals associated with different weather
 elements?</p>
 <p>Ultimately, the investigation seeks to identify patterns that could
 inform more efficient management of Seoul’s bike-sharing
@@ -478,6 +479,23 @@ Days) and 2 Further Temporal Variables (Date and Hour of Day).</p>
 Precipitation (No Precipitation, Precipitation), from Rainfall and
 Snowfall - Bike Demand (High Demand, Low Demand), from rented bike
 count</p>
+<pre class="r"><code>data.frame(
+  Variable = names(bike_data))</code></pre>
+<pre><code>##                     Variable
+## 1                       Date
+## 2          Rented.Bike.Count
+## 3                       Hour
+## 4            Temperature.蚓.
+## 5                Humidity...
+## 6           Wind.speed..m.s.
+## 7           Visibility..10m.
+## 8  Dew.point.temperature.蚓.
+## 9    Solar.Radiation..MJ.m2.
+## 10              Rainfall.mm.
+## 11             Snowfall..cm.
+## 12                   Seasons
+## 13                   Holiday
+## 14           Functioning.Day</code></pre>
 <p><em>Figure 1. Table of Variables</em></p>
 </div>
 <div id="methodology" class="section level2">
