@@ -128,7 +128,125 @@ bike_data %>%
   theme_minimal() +
   theme(legend.position = "bottom")
 ```
+---
+#Bike Rental variations through the day
 
+This graph shows the distribution of bike rentals for each hour of the day.​
+It shows two peaks at 8 and 18 o'clock​
+```{r plot-hours, echo = FALSE}
+
+bike_data %>%
+  drop_na(Rented.Bike.Count, Hour) %>%
+  group_by(Hour) %>%
+  summarise(Mean_Bikes_Hour = mean(Rented.Bike.Count), .groups = "drop") %>%
+  ggplot(aes(x= Hour, y= Mean_Bikes_Hour)) +
+  geom_col(fill = "gray", colour = "black") + 
+  labs (
+    x= "Mean Hour of Day", 
+    y= "Rented Bike Count", 
+    title =  "Rented Bikes by Hour of the Day") +
+  theme_minimal()
+
+```
+
+
+---
+---
+#Peak rental times
+We utilised a bootstrapping system and the CLT to produce a normal distribution curve of the Sample means of 1500 mode sample groups, from the 8760 pieces of data collected.​
+The mean morning time for peak bike rentals is 06:57 with a standard deviation of 12 mins, and the mean afternoon time is 17:24 with a standard deviation of 6 minutes.​
+```{r plot-bootstrap, echo=FALSE}
+library(infer)
+daily_modes <- bike_data %>%
+  mutate(
+    Time_Period = if_else(Hour < 12, "AM", "PM")
+  ) %>%
+  group_by(Date, Time_Period) %>%
+  slice_max(
+    order_by = Rented.Bike.Count,
+    n = 1,
+    with_ties = FALSE
+  ) %>%
+  ungroup() %>%
+  select(Date, Time_Period, Mode_Hour = Hour)
+
+
+set.seed(1234)
+
+bootstrap_means <- daily_modes %>%
+  group_by(Time_Period) %>%
+  summarise(
+    Sample_Means = list(
+      replicate(
+        1500,
+        mean(
+          sample(
+            Mode_Hour,
+            size = n(),
+            replace = TRUE
+          )
+        )
+      )
+    ),
+    .groups = "drop"
+  )
+
+bootstrap_summary <- bootstrap_means %>%
+  rowwise() %>%
+  mutate(
+    Mean_of_Sample_Means = mean(Sample_Means),
+    SD_of_Sample_Means = sd(Sample_Means)
+  ) %>%
+  ungroup()
+
+bootstrap_summary <- bootstrap_summary %>%
+  mutate(
+    Lower_CI = Mean_of_Sample_Means -
+      1.96 * SD_of_Sample_Means,
+
+    Upper_CI = Mean_of_Sample_Means +
+      1.96 * SD_of_Sample_Means
+  )
+
+bootstrap_means %>%
+  unnest(Sample_Means) %>%
+  ggplot(aes(x = Sample_Means)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    bins = 30
+  ) +
+  geom_density(linewidth = 1) +
+  facet_wrap(~Time_Period, scales = "free") +
+  labs(
+    title = "Sampling Distribution of Mean Peak Rental Hours",
+    x = "Mean Peak Rental Hour",
+    y = "Density"
+  ) +
+  theme_minimal()
+```
+
+---
+---
+
+class: inverse, center, middle
+background-image: url(IMG_5492.jpeg)
+background-size: contain
+
+---
+---
+
+class: inverse, center, middle
+background-image: url(IMG_5491.jpeg)
+background-size: contain
+
+---
+---
+
+class: inverse, center, middle
+background-image: url(IMG_5490.jpeg)
+background-size: contain
+
+---
 ---
 # Layouts
 
@@ -223,6 +341,7 @@ Or you can also include a full page image. See next slide.
 class: inverse, center, middle
 background-image: url(img/edinburgh-castle.jpg)
 background-size: contain
+
 ---
 
 # Math Expressions

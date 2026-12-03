@@ -1,49 +1,30 @@
 <!DOCTYPE html>
 <html lang="" xml:lang="">
   <head>
-<<<<<<< HEAD
-    <title>Presentation title</title>
+    <title>Seooul Bike Rental</title>
     <meta charset="utf-8" />
-    <meta name="author" content="Team name   Names of team members" />
-    <meta name="date" content="2026-12-02" />
-=======
-    <title>Seoul Bike Rental</title>
-    <meta charset="utf-8" />
-    <meta name="author" content="Team name   Hannah, Suyan,Lzzy,Jinning" />
+    <meta name="author" content="Presented by：404 Error Phenomenal Formulators   Izzy, Hannah, Suyan, Jinning" />
     <meta name="date" content="2026-12-03" />
->>>>>>> ac0a9547afbc405ef8d098f03f6aa41c21d6bd07
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
-    <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
+    <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="libs/remark-css-0.0.1/glasgow_template.css" rel="stylesheet" />
+    <link href="libs/remark-css-0.0.1/middlebury-fonts.css" rel="stylesheet" />
   </head>
   <body>
     <textarea id="source">
 class: center, middle, inverse, title-slide
 
 .title[
-<<<<<<< HEAD
-# Presentation title
-]
-.subtitle[
-## Presentation subtitle (if any)
+# <span style="color:#FFA07A; front-size:1.5em;">Seooul Bike Rental</span>
 ]
 .author[
-### Team name <br> Names of team members
-=======
-# Seoul Bike Rental
-]
-.author[
-### Team name <br> Hannah, Suyan,Lzzy,Jinning
->>>>>>> ac0a9547afbc405ef8d098f03f6aa41c21d6bd07
+### <span style="color:#F5DEB3;">Presented by：404 Error Phenomenal Formulators <br> Izzy, Hannah, Suyan, Jinning</span>
 ]
 .institute[
-### University of Edinburgh
+### <span style="color:#FFF5EE;">University of Edinburgh</span>
 ]
 .date[
-<<<<<<< HEAD
-### 2026-12-02
-=======
-### 2026-12-03
->>>>>>> ac0a9547afbc405ef8d098f03f6aa41c21d6bd07
+### <span style="color:#FFF5EE;">2026-12-03</span>
 ]
 
 ---
@@ -62,12 +43,8 @@ class: center, middle, inverse, title-slide
 
 class: center, middle
 
-## A statement of the overall goal / research question
-<<<<<<< HEAD
+## Background Information
 
-=======
-This research aims to find out the relationship between Seoul bike rentals and different weather elements and propose some suggestions to the government according to the finding to improve the usage of share bikes.
->>>>>>> ac0a9547afbc405ef8d098f03f6aa41c21d6bd07
 ---
 
 class: inverse, center, middle
@@ -86,22 +63,68 @@ class: inverse, center, middle
 
 class: inverse, middle, center
 
-# Using xaringan
+# Initial investigations and Data Visualisation ​
 
 ---
 
-# xaringan
+# Functioning Days
+.pull-left[
+- From the data it can be determined that there were 295 instances of non-functioning hours of the Seoul Bike Rental Service between 2017 and 2018, suggesting **12.3 days of the year** the bikes were out of commission. This is approximately **3.36% of the year** where bikes were unavailable to be rented.
 
-- The presentation is created using the `xaringan` package
-
-- Use `---` to separate slides and `--` for incremental builds
+- On functioning days only, the mean is **729.157 rentals per hour**, however throughout the whole year the rental rate is **704.602 rentals per hour**.
+-Therefore the government should try to **reduce the number of non-functioning days** or **limit them to times when bike rent is predicted to be low**, as we will find out later.
+]
 
 --
-
-- Like this
+.pull-right[
+&lt;div style = "height: 50vh; display: flex; flex-direction: ccolum; justify-content:center;"&gt;
+&lt;img src="presentation_files/figure-html/plot-functioning-1.png" alt="" width="80%" /&gt;
+]
 
 ---
+#Seansons
+- Summer has the greatest average bike rentals and Winter the fewest which is about a fifth of summers rental average- 21.8% (1030.0734 and 225.5412). **Summer&gt;Autumn&gt;Spring&gt;Winter**
+- We use logarithmic transformation because the graph of rental and seasons shows a right-skewed distribution, and we want to normalzie it.
+- Bikes were rented every functioning day in summer and winter as shown in the graph
+&lt;img src="presentation_files/figure-html/plot-seasons-1.png" alt="" width="80%" /&gt;
+---
+#Bike Rental variations through the day
 
+This graph shows the distribution of bike rentals for each hour of the day.​
+It shows two peaks at 8 and 18 o'clock​
+&lt;img src="presentation_files/figure-html/plot-hours-1.png" alt="" width="80%" /&gt;
+
+
+---
+---
+#Peak rental times
+We utilised a bootstrapping system and the CLT to produce a normal distribution curve of the Sample means of 1500 mode sample groups, from the 8760 pieces of data collected.​
+The mean morning time for peak bike rentals is 06:57 with a standard deviation of 12 mins, and the mean afternoon time is 17:24 with a standard deviation of 6 minutes.​
+&lt;img src="presentation_files/figure-html/plot-bootstrap-1.png" alt="" width="80%" /&gt;
+
+---
+---
+
+class: inverse, center, middle
+background-image: url(IMG_5492.jpeg)
+background-size: contain
+
+---
+---
+
+class: inverse, center, middle
+background-image: url(IMG_5491.jpeg)
+background-size: contain
+
+---
+---
+
+class: inverse, center, middle
+background-image: url(IMG_5490.jpeg)
+background-size: contain
+
+---
+---
 # Layouts
 
 You can use plain text
@@ -250,6 +273,7 @@ Or you can also include a full page image. See next slide.
 class: inverse, center, middle
 background-image: url(img/edinburgh-castle.jpg)
 background-size: contain
+
 ---
 
 # Math Expressions
@@ -270,6 +294,29 @@ Limitations:
 
 1. Math does not work on the title slide (see [#61](https://github.com/yihui/xaringan/issues/61) for a workaround).
 
+---
+#Limitation and Assumption
+.pull-left[
+- We cannot confuse CORRELATION! = CAUSATION
+We can only identify trends in the data and areas that cause a reduction in bike rentals, not what the cause is.
+&lt;br&gt;
+&lt;div style = "background-color: #E0E0E0; padding: 15px; margin-yop: 20px; border-radius: 5px;"&gt;
+**CONFOUNDING VARIABLES:**
+* How long the bikes are rented by individuals?
+* Individual rental statistics (occupation, age, tourists?, …)
+* Times at which other transport is most frequented
+&lt;/div&gt;
+]
+.pull-right[
+&lt;div style = "display: flex; align-items: center; margin-top: 3vh;"&gt;
+
+&lt;div style = "background-color: #333333; color: white; padding:15px; border-radius: 5px;"&gt;
+
+&lt;p&gt;&lt;strong&gt;TEMPORAL VALIDITY:&lt;/strong&gt;&lt;/p&gt;
+The data only taken over a period of 365 days between 30/11/2017- 1/12/2018 in Seoul. This data may not be extrapolated to longer, different time periods, nor other geographical locations (i.e the suburbs of Seoul)
+- To investigate this further, it would be prudent to perhaps send out questionnaires to these bike renters to discover their a more qualitative information of the renters themselves and locations
+&lt;/div&gt;
+]
 ---
 
 # Feeling adventurous?
