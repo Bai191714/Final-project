@@ -256,6 +256,25 @@ bike_data %>%
        title = "Relationship between Rental and Seasons") +
   theme_minimal() +
   theme(legend.position = "bottom")
+
+bike_data %>%
+  drop_na(Rented.Bike.Count, Seasons) %>%
+  mutate(log_rental = log(Rented.Bike.Count+1)) %>%
+  ggplot(aes(x = Seasons, y = log_rental, fill = Seasons)) +
+  geom_violin() +
+  scale_fill_manual(values = c("Autumn" = "gold",
+                               "Spring" = "lightgreen",
+                               "Summer" = "lightyellow",
+                               "Winter" = "lightblue")) +
+  geom_boxplot(width = 0.1,
+               fill = "grey",
+               color = "black",
+               outlier.shape = 4) +
+  labs(x = "Seasons",
+       y = "Log(Rented Bike Count+1)",
+       title = "Relationship between Log-Transformed Rental and Seasons") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
 ```
 
 *Figure 6. Bike Rental variation due to seasons*

@@ -91,8 +91,8 @@ class: inverse, middle, center
 bike_data %>%
   drop_na(Rented.Bike.Count, Functioning.Day) %>%
   ggplot(aes(x = Functioning.Day, fill = Functioning.Day)) +
-  scale_fill_manual(values = c("No" = "salmon",
-                               "Yes" = "skyblue")) +
+  scale_fill_manual(values = c("No" = "darkgrey",
+                               "Yes" = "lightgrey")) +
   geom_bar() +
   labs(x = "Functioning Day",
        y = "Bike Renting Day",
@@ -105,11 +105,11 @@ bike_data %>%
 ]
 
 ---
-#Seansons
+#Seasons
 - Summer has the greatest average bike rentals and Winter the fewest which is about a fifth of summers rental average- 21.8% (1030.0734 and 225.5412). **Summer>Autumn>Spring>Winter**
 - We use logarithmic transformation because the graph of rental and seasons shows a right-skewed distribution, and we want to normalzie it.
 - Bikes were rented every functioning day in summer and winter as shown in the graph
-```{r plot-seasons, echo = FALSE}
+```{r plot-seasons, echo = FALSE, out.height= "65%"}
 bike_data %>%
   drop_na(Rented.Bike.Count, Seasons) %>%
   mutate(log_rental = log(Rented.Bike.Count+1)) %>%
@@ -117,17 +117,20 @@ bike_data %>%
   geom_violin() +
   scale_fill_manual(values = c("Autumn" = "gold",
                                "Spring" = "lightgreen",
-                               "Summer" = "tomato",
+                               "Summer" = "lightyellow",
                                "Winter" = "lightblue")) +
   geom_boxplot(width = 0.1,
-               fill = "pink",
-               color = "purple") +
+               fill = "grey",
+               color = "black",
+               outlier.shape = 4) +
   labs(x = "Seasons",
        y = "Log(Rented Bike Count+1)",
        title = "Relationship between Log-Transformed Rental and Seasons") +
   theme_minimal() +
-  theme(legend.position = "bottom")
+  theme(legend.position = "bottom",
+        plot.margin = margin(t = 5, r = 5, b = 15, l =5))
 ```
+<br>
 ---
 #Bike Rental variations through the day
 
@@ -365,14 +368,17 @@ Limitations:
 ---
 #Limitation and Assumption
 .pull-left[
+<div style = "font-size: 0.95em;">
 - We cannot confuse CORRELATION! = CAUSATION
 We can only identify trends in the data and areas that cause a reduction in bike rentals, not what the cause is.
 <br>
-<div style = "background-color: #E0E0E0; padding: 15px; margin-yop: 20px; border-radius: 5px;">
-**CONFOUNDING VARIABLES:**
-* How long the bikes are rented by individuals?
-* Individual rental statistics (occupation, age, tourists?, …)
-* Times at which other transport is most frequented
+<div style = "background-color: #E0E0E0; padding: 15px; magin-top: 15px ; margin-bottom: 15px; border-radius: 5px;">
+<p><strog>CONFOUNDING VARIABLES:</strong></p>
+<li>How long the bikes are rented by individuals?
+<li>Individual rental statistics (occupation, age, tourists…)
+<li>Times at which other transport is most frequented 
+</div>
+- Our classification threshold was based on the dataset median, rather than an externally established definition of high demand. Consequently, high demand represents above-median hourly rentals, rather than necessarily indicating operationally significant demand.
 </div>
 ]
 .pull-right[
@@ -382,8 +388,8 @@ We can only identify trends in the data and areas that cause a reduction in bike
 
 <p><strong>TEMPORAL VALIDITY:</strong></p>
 The data only taken over a period of 365 days between 30/11/2017- 1/12/2018 in Seoul. This data may not be extrapolated to longer, different time periods, nor other geographical locations (i.e the suburbs of Seoul)
-- To investigate this further, it would be prudent to perhaps send out questionnaires to these bike renters to discover their a more qualitative information of the renters themselves and locations
 </div>
+- To investigate this further, it would be prudent to perhaps send out questionnaires to these bike renters to discover their a more qualitative information of the renters themselves and locations
 ]
 ---
 

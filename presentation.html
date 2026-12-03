@@ -82,11 +82,12 @@ class: inverse, middle, center
 ]
 
 ---
-#Seansons
+#Seasons
 - Summer has the greatest average bike rentals and Winter the fewest which is about a fifth of summers rental average- 21.8% (1030.0734 and 225.5412). **Summer&gt;Autumn&gt;Spring&gt;Winter**
 - We use logarithmic transformation because the graph of rental and seasons shows a right-skewed distribution, and we want to normalzie it.
 - Bikes were rented every functioning day in summer and winter as shown in the graph
-&lt;img src="presentation_files/figure-html/plot-seasons-1.png" alt="" width="80%" /&gt;
+&lt;img src="presentation_files/figure-html/plot-seasons-1.png" alt="" width="80%" height="65%" /&gt;
+&lt;br&gt;
 ---
 #Bike Rental variations through the day
 
@@ -297,14 +298,17 @@ Limitations:
 ---
 #Limitation and Assumption
 .pull-left[
+&lt;div style = "font-size: 0.95em;"&gt;
 - We cannot confuse CORRELATION! = CAUSATION
 We can only identify trends in the data and areas that cause a reduction in bike rentals, not what the cause is.
 &lt;br&gt;
-&lt;div style = "background-color: #E0E0E0; padding: 15px; margin-yop: 20px; border-radius: 5px;"&gt;
-**CONFOUNDING VARIABLES:**
-* How long the bikes are rented by individuals?
-* Individual rental statistics (occupation, age, tourists?, …)
-* Times at which other transport is most frequented
+&lt;div style = "background-color: #E0E0E0; padding: 15px; magin-top: 15px ; margin-bottom: 15px; border-radius: 5px;"&gt;
+&lt;p&gt;&lt;strog&gt;CONFOUNDING VARIABLES:&lt;/strong&gt;&lt;/p&gt;
+&lt;li&gt;How long the bikes are rented by individuals?
+&lt;li&gt;Individual rental statistics (occupation, age, tourists…)
+&lt;li&gt;Times at which other transport is most frequented 
+&lt;/div&gt;
+- Our classification threshold was based on the dataset median, rather than an externally established definition of high demand. Consequently, high demand represents above-median hourly rentals, rather than necessarily indicating operationally significant demand.
 &lt;/div&gt;
 ]
 .pull-right[
@@ -314,8 +318,8 @@ We can only identify trends in the data and areas that cause a reduction in bike
 
 &lt;p&gt;&lt;strong&gt;TEMPORAL VALIDITY:&lt;/strong&gt;&lt;/p&gt;
 The data only taken over a period of 365 days between 30/11/2017- 1/12/2018 in Seoul. This data may not be extrapolated to longer, different time periods, nor other geographical locations (i.e the suburbs of Seoul)
-- To investigate this further, it would be prudent to perhaps send out questionnaires to these bike renters to discover their a more qualitative information of the renters themselves and locations
 &lt;/div&gt;
+- To investigate this further, it would be prudent to perhaps send out questionnaires to these bike renters to discover their a more qualitative information of the renters themselves and locations
 ]
 ---
 
