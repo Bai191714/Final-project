@@ -236,7 +236,7 @@ bike_data %>%
   drop_na(Rented.Bike.Count, Seasons) %>%
   ggplot(aes(x = Seasons, y = Rented.Bike.Count, fill = Seasons)) +
   geom_violin() +
-  scale_fill_manual(values = c("Autumn" = "orange",
+  scale_fill_manual(values = c("Autumn" = "gold",
                                "Spring" = "lightgreen",
                                "Summer" = "lightyellow",
                                "Winter" = "lightblue")) +
