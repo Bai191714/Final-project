@@ -243,7 +243,7 @@ bike_data %>%
   drop_na(Rented.Bike.Count, Seasons) %>%
   ggplot(aes(x = Seasons, y = Rented.Bike.Count, fill = Seasons)) +
   geom_violin() +
-  scale_fill_manual(values = c("Autumn" = "orange",
+  scale_fill_manual(values = c("Autumn" = "gold",
                                "Spring" = "lightgreen",
                                "Summer" = "lightyellow",
                                "Winter" = "lightblue")) +
@@ -672,7 +672,7 @@ bike_data_rent_roc <- bike_data_rent_pred %>%
 
 autoplot(bike_data_rent_roc) +
   labs(
-    title = "ROC Curve - Logistic Regression Model 1",
+    title = "ROC Curve - Logistic Regression Model Weather",
     x = "1 - Specificity (False Positive Rate)",
     y = "Sensitivity (True Positive Rate)"
   ) +
@@ -722,57 +722,57 @@ Bike_data_rent_split <- initial_split(bike_data_rent)
 Bike_data_rent_train <- training(Bike_data_rent_split)
 Bike_data_rent_test  <- testing(Bike_data_rent_split)
 
-Bike_data_rent_rec <- recipe(
+Bike_data_rent_rec_season <- recipe(
   Demand ~ Temperature.蚓. + Precipitation + Solar.Radiation..MJ.m2. + Seasons,
   data = Bike_data_rent_train
 )%>%
   step_dummy(all_nominal(), -all_outcomes())
 
-Bike_data_rent_mod <- logistic_reg() %>%
+Bike_data_rent_mod_season <- logistic_reg() %>%
   set_engine("glm")
 
-Bike_data_rent_wflow <- workflow() %>%
-  add_model(Bike_data_rent_mod) %>%
-  add_recipe(Bike_data_rent_rec)
+Bike_data_rent_wflow_season <- workflow() %>%
+  add_model(Bike_data_rent_mod_season) %>%
+  add_recipe(Bike_data_rent_rec_season)
 
-Bike_data_rent_fit <- Bike_data_rent_wflow %>%
+Bike_data_rent_fit_season <- Bike_data_rent_wflow_season %>%
   fit(data = Bike_data_rent_train)
 
-tidy(Bike_data_rent_fit)
-glance(Bike_data_rent_fit)
+tidy(Bike_data_rent_fit_season)
+glance(Bike_data_rent_fit_season)
 
-bike_data_rent_pred <- predict(
-  Bike_data_rent_fit,
+bike_data_rent_pred_season <- predict(
+  Bike_data_rent_fit_season,
   Bike_data_rent_test,
   type = "prob"
 )
 
-bike_data_rent_pred <- bind_cols(
+bike_data_rent_pred_season <- bind_cols(
   Bike_data_rent_test %>% select(Demand),
-  bike_data_rent_pred
+  bike_data_rent_pred_season
 )
 
-bike_data_rent_roc <- bike_data_rent_pred %>%
+bike_data_rent_roc_season <- bike_data_rent_pred_season %>%
   roc_curve(
     truth = Demand,
     .pred_HighDemand,
     event_level = "second"
   )
 
-autoplot(bike_data_rent_roc) +
+autoplot(bike_data_rent_roc_season) +
   labs(
-    title = "ROC Curve - Logistic Regression Model 1",
+    title = "ROC Curve - Logistic Regression Model Seasons",
     x = "1 - Specificity (False Positive Rate)",
     y = "Sensitivity (True Positive Rate)"
   ) +
   theme_minimal()
 
-bike_data_rent_auc <- bike_data_rent_pred %>%
+bike_data_rent_auc_season <- bike_data_rent_pred_season %>%
   roc_auc(
         truth = Demand,
     .pred_HighDemand,
     event_level = "second")
-bike_data_rent_auc
+bike_data_rent_auc_season
 
 ```
 
