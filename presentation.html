@@ -4,7 +4,7 @@
     <title>Seooul Bike Rental</title>
     <meta charset="utf-8" />
     <meta name="author" content="Presented by：404 Error Phenomenal Formulators   Izzy, Hannah, Suyan, Jinning" />
-    <meta name="date" content="2026-12-03" />
+    <meta name="date" content="2026-12-04" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/remark-css-0.0.1/glasgow_template.css" rel="stylesheet" />
@@ -24,7 +24,7 @@ class: center, middle, inverse, title-slide
 ### <span style="color:#FFF5EE;">University of Edinburgh</span>
 ]
 .date[
-### <span style="color:#FFF5EE;">2026-12-03</span>
+### <span style="color:#FFF5EE;">2026-12-04</span>
 ]
 
 ---
@@ -48,215 +48,100 @@ class: center, middle
 ---
 
 class: inverse, center, middle
-
-# Section title
-
----
-
-# Hello World
-
-- Click the `Knit` button to compile your presentation
-
-- Make sure to commit and push all resulting files to your GitHub repo
-
----
-
-class: inverse, middle, center
-
-# Initial investigations and Data Visualisation ​
-
----
-
-# Functioning Days
-.pull-left[
-- From the data it can be determined that there were 295 instances of non-functioning hours of the Seoul Bike Rental Service between 2017 and 2018, suggesting **12.3 days of the year** the bikes were out of commission. This is approximately **3.36% of the year** where bikes were unavailable to be rented.
-
-- On functioning days only, the mean is **729.157 rentals per hour**, however throughout the whole year the rental rate is **704.602 rentals per hour**.
--Therefore the government should try to **reduce the number of non-functioning days** or **limit them to times when bike rent is predicted to be low**, as we will find out later.
-]
-
---
-.pull-right[
-&lt;div style = "height: 50vh; display: flex; flex-direction: ccolum; justify-content:center;"&gt;
-&lt;img src="presentation_files/figure-html/plot-functioning-1.png" alt="" width="80%" /&gt;
-]
-
----
-#Seasons
-- Summer has the greatest average bike rentals and Winter the fewest which is about a fifth of summers rental average- 21.8% (1030.0734 and 225.5412). **Summer&gt;Autumn&gt;Spring&gt;Winter**
-- We use logarithmic transformation because the graph of rental and seasons shows a right-skewed distribution, and we want to normalzie it.
-- Bikes were rented every functioning day in summer and winter as shown in the graph
-&lt;img src="presentation_files/figure-html/plot-seasons-1.png" alt="" width="80%" height="65%" /&gt;
-&lt;br&gt;
----
-#Bike Rental variations through the day
-
-This graph shows the distribution of bike rentals for each hour of the day.​
-It shows two peaks at 8 and 18 o'clock​
-&lt;img src="presentation_files/figure-html/plot-hours-1.png" alt="" width="80%" /&gt;
+background-image: url(presentation_images/IMG_5516.jpeg)
+background-size: contain
 
 
----
----
-#Peak rental times
-We utilised a bootstrapping system and the CLT to produce a normal distribution curve of the Sample means of 1500 mode sample groups, from the 8760 pieces of data collected.​
-The mean morning time for peak bike rentals is 06:57 with a standard deviation of 12 mins, and the mean afternoon time is 17:24 with a standard deviation of 6 minutes.​
-&lt;img src="presentation_files/figure-html/plot-bootstrap-1.png" alt="" width="80%" /&gt;
-
----
 ---
 
 class: inverse, center, middle
-background-image: url(IMG_5492.jpeg)
+background-image: url(presentation_images/IMG_5518.jpeg)
 background-size: contain
 
----
+
 ---
 
 class: inverse, center, middle
-background-image: url(IMG_5491.jpeg)
+background-image: url(presentation_images/IMG_5519.jpeg)
+background-size: contain
+
+
+---
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5520.jpeg)
 background-size: contain
 
 ---
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5521.jpeg)
+background-size: contain
+
 ---
 
 class: inverse, center, middle
-background-image: url(IMG_5490.jpeg)
+background-image: url(presentation_images/IMG_5522.jpeg)
+background-size: contain
+
+
+---
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5523.jpeg)
 background-size: contain
 
 ---
+
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5524.jpeg)
+background-size: contain
+
 ---
-# Layouts
-
-You can use plain text
-
-- or bullet points
-
-.pull-left[
-or text in two columns `\(^*\)`
-]
-.pull-right[
-- like
-- this
-]
-
-.footnote[
-[*] And add footnotes
-]
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5525.jpeg)
+background-size: contain
 
 ---
 
-# Code
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5526.jpeg)
+background-size: contain
 
-
-``` r
-# a boring regression
-model &lt;- lm(dist ~ speed, data = cars)
-tidy(model)
-```
-
-```
-## # A tibble: 2 × 5
-##   term        estimate std.error statistic  p.value
-##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
-## 1 (Intercept)   -17.6      6.76      -2.60 1.23e- 2
-## 2 speed           3.93     0.416      9.46 1.49e-12
-```
-
-``` r
-glance(model)
-```
-
-```
-## # A tibble: 1 × 12
-##   r.squared adj.r.squared sigma statistic  p.value    df logLik   AIC   BIC
-##       &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-## 1     0.651         0.644  15.4      89.6 1.49e-12     1  -207.  419.  425.
-## # ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;
-```
+---
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5528.jpeg)
+background-size: contain
 
 ---
 
-# Plots
 
-
-
-&lt;img src="presentation_files/figure-html/plot-iris-1.png" alt="" width="80%" /&gt;
-
----
-
-## Plot and text
-
-.pull-left[
-- Some text
-- goes here
-]
-.pull-right[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-2-1.png" alt="" width="100%" /&gt;
-]
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5529.jpeg)
+background-size: contain
 
 ---
 
-# Tables
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5530.jpeg)
+background-size: contain
 
-If you want to generate a table, make sure it is in the HTML format (instead of Markdown or other formats), e.g.,
+---
 
-&lt;table&gt;
- &lt;thead&gt;
-  &lt;tr&gt;
-   &lt;th style="text-align:right;"&gt; Sepal.Length &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Sepal.Width &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Petal.Length &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Petal.Width &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; Species &lt;/th&gt;
-  &lt;/tr&gt;
- &lt;/thead&gt;
-&lt;tbody&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.1 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.0 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.7 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.2 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.3 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.1 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.0 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.7 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.4 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
+class: inverse, center, middle
+background-image: url(presentation_images/presentation.images/ IMG_5531.jpeg)
+background-size: contain
 
+---
+
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5532.jpeg)
+background-size: contain
+
+---
+
+class: inverse, center, middle
+background-image: url(presentation_images/IMG_5533.jpeg)
+background-size: contain
+
+---
 ---
 
 # Images
