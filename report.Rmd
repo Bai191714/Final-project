@@ -26,22 +26,50 @@ names(bike_data)
 
 ## Research Question
 
-Describe your research question here. Include why this question might be of interest. 
-This research aims to find out the relationship between Seoul bike rentals and different weather elements and propose some suggestions to the government according to the finding to improve the usage of share bikes. As we know, share bikes are good for environment for not burning fossil fuel, and benefit the citizen by reducing the congestion. 
+((This research aims to find out the relationship between Seoul bike rentals and different weather elements and propose some suggestions to the government according to the finding to improve the usage of share bikes. As we know, share bikes are good for environment for not burning fossil fuel, and benefit the citizen by reducing the congestion. ))
 
+Background Information:
+
+**Seoul Climate**
+
+Seoul, the capital of South Korea, is located in Northeast Asia at approximately 37°N and 127°E, near the Yellow Sea. Its climate experiences four distinct seasons, with hot, humid summers and cold, dry winters, creating varying conditions for cycling throughout the year.
+
+**Seoul Bike Rentals**
+
+To promote sustainable transport, Seoul introduced a public bicycle-sharing system, with rental stations situated near popular pedestrian areas, including subway stations, bus stops and residential complexes. Rentals cost ₩1,000 (£0.57) per hour and are available to users aged 13 and above. The scheme aims to reduce traffic congestion and air pollution while improving public health and quality of life
+
+Introduction:
+
+Urbanisation has increased the importance of sustainable transport systems in reducing traffic congestion, air pollution and carbon emissions. Bike-sharing schemes offer an alternative to motorised transport, although their effectiveness depends on the availability of bicycles when and where demand is highest.
+This investigation examines Seoul’s bike-sharing system, exploring how weather conditions and temporal factors influence hourly bicycle rental demand. Understanding these relationships could help the Seoul government identify periods of particularly high or low demand, allowing for more effective resource allocation and potentially reducing unnecessary operational costs.
+
+**Our project aims to investigate how temporal and meteorological factors affect Seoul Bike Rentals**
+
+•	Temporal patterns: How do rentals vary by season and time of day?
+
+•	Weather patterns: How are rentals associated with different weather elements?
+
+Ultimately, the investigation seeks to identify patterns that could inform more efficient management of Seoul’s bike-sharing infrastructure.
 
 
 
 ## Data
+## The Dataset:
 
-Briefly describe your dataset here - include a description of the key variables you will be investigating. 
-Include a citation for your data. 
-See http://libraryguides.vu.edu.au/c.php?g=386501&p=4347840 for guidance on proper citation for datasets. 
-If you got your data off the web, make sure to state the retrieval date.
+This analysis uses a publicly available dataset from the UCI Machine Learning Repository. Our data set contains 14 variables The dataset consists of 8760 entries over 365 days, between December 2017 and November 2018. The Primary Response Variable is Rented Bike Count and the dataset contains 13 Explanatory Variables including 8 Numerical Meteorological Variables (Temperature, Humidity, Wind Speed, Visibility, etc…), 3 Qualitative temporal Variables (Holidays, Seasons, Functioning Days) and 2 Further Temporal Variables (Date and Hour of Day).
 
+In addition, we later engineered 2 further binary variables:
+-	Precipitation (No Precipitation, Precipitation), from Rainfall and Snowfall 
+-	Bike Demand (High Demand, Low Demand), from rented bike count
 
+```{r}
+data.frame(
+  Variable = names(bike_data))
+```
 
+*Figure 1. Table of Variables*
 
+Seoul Bike Sharing Demand [Dataset]. (2020). UCI Machine Learning Repository. https://doi.org/10.24432/C5F62R.
 
 
 ## Findings
@@ -62,62 +90,6 @@ The addin will ignore code chunks and only count the words in prose. If you don'
 You can also load your data here and present any analysis results / plots.
 Make sure to hide your code with  `echo = FALSE` unless the point you are trying to make is about the code itself, in which case you should show your code.
 
-
-
-
-
-## References
-
-List any references here. You should, at a minimum, list your data source.
-
-
-
-
-
-## Background Information:
-
-**Seoul Climate**
-
-Seoul, the capital of South Korea, is located in Northeast Asia at approximately 37°N and 127°E, near the Yellow Sea. Its climate experiences four distinct seasons, with hot, humid summers and cold, dry winters, creating varying conditions for cycling throughout the year.
-
-**Seoul Bike Rentals**
-
-To promote sustainable transport, Seoul introduced a public bicycle-sharing system, with rental stations situated near popular pedestrian areas, including subway stations, bus stops and residential complexes. Rentals cost ₩1,000 (£0.57) per hour and are available to users aged 13 and above. The scheme aims to reduce traffic congestion and air pollution while improving public health and quality of life
-
-## Introduction:
-
-Urbanisation has increased the importance of sustainable transport systems in reducing traffic congestion, air pollution and carbon emissions. Bike-sharing schemes offer an alternative to motorised transport, although their effectiveness depends on the availability of bicycles when and where demand is highest.
-This investigation examines Seoul’s bike-sharing system, exploring how weather conditions and temporal factors influence hourly bicycle rental demand. Understanding these relationships could help the Seoul government identify periods of particularly high or low demand, allowing for more effective resource allocation and potentially reducing unnecessary operational costs.
-
-**Our project aims to investigate how temporal and meteorological factors affect Seoul Bike Rentals**
-
-•	Temporal patterns: How do rentals vary by season and time of day?
-
-•	Weather patterns: How are rentals associated with different weather elements?
-
-Ultimately, the investigation seeks to identify patterns that could inform more efficient management of Seoul’s bike-sharing infrastructure.
-
-## Limitations and Assumptions:
-
-This investigation identifies associations rather than causation; therefore, observed reductions in rentals cannot necessarily be attributed directly to individual weather or time factors. Unobserved confounding variables, including demographics, journey purpose, rental duration and alternative transport availability, may also influence demand. Further research incorporating questionnaires or individual-level rental data could help investigate these relationships.
-
-Furthermore, the dataset covers only 365 days between November 2017 and December 2018. Consequently, its findings may not represent longer-term trends, more recent cycling behaviour, or other geographical locations. We also assume that rental counts and weather measurements were recorded consistently and accurately. Finally, the linear regression models assume sufficiently linear relationships, although actual cycling behaviour may be more complex. Consecutive hourly observations may also be correlated, potentially affecting statistical inference.
-
-## The Dataset:
-
-This analysis uses a publicly available dataset from the UCI Machine Learning Repository. Our data set contains 14 variables The dataset consists of 8760 entries over 365 days, between December 2017 and November 2018. The Primary Response Variable is Rented Bike Count and the dataset contains 13 Explanatory Variables including 8 Numerical Meteorological Variables (Temperature, Humidity, Wind Speed, Visibility, etc…), 3 Qualitative temporal Variables (Holidays, Seasons, Functioning Days) and 2 Further Temporal Variables (Date and Hour of Day).
-
-In addition, we later engineered 2 further binary variables:
--	Precipitation (No Precipitation, Precipitation), from Rainfall and Snowfall 
--	Bike Demand (High Demand, Low Demand), from rented bike count
-
-```{r}
-data.frame(
-  Variable = names(bike_data))
-```
-
-
-*Figure 1. Table of Variables*
 
 ## Methodology:
 
@@ -188,9 +160,7 @@ bike_data %>%
 
 *Figure 3. Functioning Days*
 
-Across 2017–2018, 295 non-functioning hours (3.36% of the year, equivalent to 12.3 days) were recorded. These zero-rental periods reduce the overall mean hourly rentals from 729.157 (functioning hours only) to 704.602, demonstrating their significant impact on overall rental demand. 
-
-The Seoul government therefore would be advised to reduce the amount of time of which the bikes are non-functioning to increase average rental bike count throughout the year or choosing times of predicted low rentals e.g. during rain for non functioning days to take place.
+Between 2017 and 2018, 295 non-functioning hours (3.36% of the year, or 12.3 days) reduced the average hourly rentals from 729.157 to 704.602, demonstrating significant impact on overall bike demand. Seoul’s government should therefore minimise bike downtime or schedule maintenance during periods of predicted low demand to maximise annual rentals.
 
 **Research Question 1: Temporal patterns: How do rentals vary by season and time of day?**
 
@@ -214,9 +184,7 @@ bike_data %>%
 
 *Figure 4. Hours of peak demand*
 
-This graph shows two peaks in 8 and 18 o'clock which are the rush hours during the weekdays, with lowest points at 4 and 5 am. Therefore, government can put more and less share bikes during these periods. This rental fluctuation can perhaps be linked with renter occupations-for example commuters going to and from work during peak times.
-
-This can be seen further through the holiday graph that shows there are higher proportions of rentals on non-holidays suggesting that it is commuters and high school students may use them most often (mean difference). However, the considerable proportion of outliers(above max) could also indicate that some holidays create higher demand, perhaps indicating the government should campaign for greater use in holidays, or even among different demographics.
+Mean rentals peak at 8am and 6pm, coinciding with weekday rush hours, while demand is lowest at 4-5am. This suggests bike demand could be predicted and distributed according to commuting patterns, with more available during peak hours. 
 
 ```{r, echo = FALSE}
 bike_data %>%
@@ -233,6 +201,8 @@ bike_data %>%
 ```
 
 *Figure 5. Bike rental variations due to holidays*
+
+Rentals are also generally higher on non-holidays, further indicating commuters and students (over 12 years old) may be the main users. However, outliers indicate occasional high holiday demand, highlighting opportunities for the government to prompt bike use during holidays and among over non-working demographics.
 
 **Research Question 2: Meteorological Patterns: How are rentals associated with different weather elements?**
 
@@ -316,6 +286,7 @@ bike_data %>%
   ) +
   theme_minimal()
 ```
+
 *Figure 9. Density Plot of Rentals by Seasons*
 
 ```{r, echo = FALSE}
@@ -439,9 +410,7 @@ model_table
 
 *Figure. 10 Table of Linear Correlation*
 
-We investigated a simple linear regression relationship between bike rental count and each weather factor to determine the strongest linear relationships between the variables. Although each regression explains only a small fraction of variance (low R² scores due to high data spread), they hint at meaningful associations between these environmental factors and overall bike rental demand.
-
-For example, temperature produces the strongest explanatory power of these individual models with 29% of variation in rentals explained. However, none individually can explain them wholly. Based upon the R^2 values we are choosing to focus on Temperature and Solar Radiation.
+We used linear regression to examine the relationship between bike rentals and individual weather factors. For example, each 1°C increase in dew point temperature estimates, on average, increase of 18.8 hourly rentals. Temperature showed the strongest relationship, explaining 29% of rental variation, while wind speed was the weakest at just 1.46%. This difference is also visible in the graphs, with wind speed data more widely scattered around its regression line. Although no single weather factor fully explains rental demand, we will focus on temperature and solar radiation due to their relatively stronger relationships, as determined by r^2.
 
 ```{r, echo = FALSE}
 bike_data %>%
@@ -485,11 +454,9 @@ Bike_data_temp_lm <- linear_reg() %>%
 
 *Figure. 12 Linear Regression Visualisation of Rented Bike Count against Temperature*
 
-The difference in the strength of weather variable relationships varies greatly for the highest and lowest r^2 values, as seen between wind speed 1.46% and temperature 29.0%.
-
 **Creating the Precipitation variable**
 
-Due to the high number of 0s we combined and categorised rainfall and snowfall into a single binary variable: precipitation and no precipitation. Producing a strong visualisation between the two on the box plot. As can be seen, the average rebutted bike count for days with no precipitation (768.4 rented bike count to 95.29 bikes), the median is also much higher 606 to 61.5. And the IQR as well 887, 109.25. This gives a strong indication that bikes are significantly less frequented on days with rain or snow fall.
+Due to the high number of zero values, rainfall and snowfall were combined into a binary variable: precipitation or no precipitation. The box plot shows significantly higher rentals on dry days, with a mean of 768.4 compared to 95.29, a median of 606 compared to 61.5, and an IQR of 887 compared to 109.25. This suggests that rain and snow substantially reduce bike rental demand.
 
 ```{r, echo = FALSE}
 bike_data <- bike_data %>%
@@ -521,7 +488,7 @@ bike_precipitation_plot
 
 *Figure 13. Box plot of Precipitation and Rented Bike count*
 
-## Central investigation/ Further Analysis / Predictive Modelling:
+## Further Analysis + Predictive Modelling:
 
 **Research Question 1: Temporal patterns: How do rentals vary by season and time of day?**
 
@@ -604,21 +571,18 @@ print(confidence_results)
 
 *Figure. 14 Mode Rental Hour Normal Distribution Curve*
 
-We aimed to explore further peak Bike Rental Times Before and After 12pm, to find peak times for commuters and the public, so the government can provide enough bikes during this period and anticipate congestion. We utilised a bootstrapping system and the CLT to produce a normal distribution curve of the Sample means of 1500 mode sample groups, from the 8760 pieces of data collected.
+We used bootstrapping and the Central Limit Theorem (CLT) to analyse peak (mode) morning and afternoon rental times from 8,760 hourly observations, using 3000 sample groups. Results showed morning rentals peak at 06:57 (SD = 12 minutes) and afternoon rentals at 17:24 (SD = 6 minutes), suggesting most users are commuters or schoolchildren. 
 
-We are 95% confident that the mean morning time for peak bike rentals is 06:57 with a standard deviation of 12 mins, and the mean afternoon time is 17:24 with a standard deviation of 6 minutes. These results suggest the main users of the bikes are most likely commuters or schoolchildren, however bikes are only available for rental to those above 12 years old. This is also supported by the bike rentals being lower on holidays.
-
-
-Perhaps the Seoul Government, to increase rentals, should target promotions towards those outside the working population to broaden the demographic of users and times.
+In order for more efficient and effective bike infrastructure the government should perhaps make sure bikes are available to the public during peak hours, ensuring rental stations situated near popular pedestrian and corporate areas, including subway stations, bus stops, schools and residential complexes. The Seoul Government could also increase rentals, more generally, by targeting promotions at non-working demographics to encourage wider bike use throughout the day.
 
 **Research Question 2: Meteorological Patterns: How are rentals associated with different weather elements?**
 
 **Model selection and development**
 
-Our target variable was binary, classifying hourly bike rentals as either 'High Demand' or 'Low Demand', based on whether rentals exceeded the dataset median of 504.5. We chose the median rather than the mean because our rental data was positively skewed, with occasional peaks in demand pulling the mean upwards. The median therefore provides a more robust measure of typical hourly demand.
+Hourly bike rentals were classified as either 'High' or 'Low Demand', using the dataset median (504.5) as the threshold. The median was preferred to the mean due to the positively skewed distribution, as it is less influenced by unusually high rental peaks. However, as high demand represents above-median hourly rentals it does not necessarily indicate operationally significant demand.
 
-Based on our exploratory analysis, we selected temperature, precipitation and solar radiation as explanatory variables, alongside season in our extended model. Given the binary nature of our response variable, we used logistic regression to estimate the probability of high or low demand.
-We split the data into 75% training data and 25% testing data. Categorical predictors, such as precipitation and season, were converted into indicator (dummy) variables within our modelling workflow.
+Logistic regression was selected because the dependent variable was binary. Based on exploratory analysis, temperature, precipitation and solar radiation were selected as predictors, with season added to the extended model. The data was split into 75% training and 25% testing sets, and categorical variables were converted into dummy variables.
+
 
 ```{r, echo = FALSE}
 bike_data_rent <- bike_data %>%
@@ -798,52 +762,38 @@ bike_data_rent_auc_season
 
 *Figure. 16 ROC curve of Rental Demand predictions (inclusive of season)*
 
-**Model interpretation**
+**Model Interpretation + Evaluation**
 
-Baseline…
--	Precipitation
--	Temperature
--	Seasons 
--	Solar radiation
+Both models showed statistically significant relationships (p < 0.001). Higher temperatures and solar radiation increased the likelihood of high demand, while precipitation reduced it. Winter also showed substantially lower odds of high demand compared with autumn and the other seasons.
 
-**Predictions and model evaluation**
+Including season improved model performance, reducing AIC from 5858 to 5551 and increasing ROC AUC from 0.886 to 0.897. The extended model was therefore selected, achieving strong predictive discrimination between high- and low-demand periods. However, the relatively small increase in AUC suggests that weather variables already account for much of the model's predictive power. Although, weather and seasonal variables are closely related, making it difficult to isolate their individual contributions.
 
-We evaluated our model using a Receiver Operating Characteristic (ROC) curve and its Area Under the Curve (AUC). Our model, incorporating temperature, precipitation, solar radiation and season, achieved an AUC of 0.897. This indicates strong discriminatory performance, meaning the model can generally distinguish between high- and low-demand observations considerably better than random classification (AUC = 0.5).
+Overall, the findings suggest that weather and seasonal patterns could help Seoul's government anticipate rental demand and improve bicycle distribution, although the relationships identified do not establish causation.
 
-To investigate the importance of season, we also fitted a model using weather variables alone. This achieved an AUC of 0.886, only marginally lower than the full model (0.897). This suggests that weather variables already provide substantial predictive information, while including season offers a relatively small additional improvement.
+## Limitations and Assumptions:
 
-Overall, our findings suggest that weather data could be useful for anticipating changes in hourly bike rental demand. However, the relatively small improvement from including season means its additional predictive contribution should not be overstated.
-
-How this links with the question
-…
-
-**Limitations and considerations**
-
-Our classification threshold was based on the dataset median, rather than an externally established definition of high demand. Consequently, high demand represents above-median hourly rentals, rather than necessarily indicating operationally significant demand.
-Furthermore, weather and seasonal variables are closely related, making it difficult to isolate their individual contributions. Our model also assumes that relationships between predictors and demand remain consistent over time, which may not hold under changing weather patterns or rental behaviour, in following years as this would be extrapolation.
-
-Finally, our model identifies associations rather than causation. Its performance should therefore be reassessed using additional data to establish whether its predictions generalise beyond the period studied.
+This investigation identifies associations rather than causation, as unobserved factors such as demographics, journey purpose and alternative transport may also influence demand. The dataset covers only 365 days (November 2017–December 2018), limiting its representation of long-term trends and current cycling behaviour. The models also assume consistent relationships between predictors and demand, linear relationships and accurate data recording, which may not reflect complex cycling behaviour. Additionally, consecutive hourly observations may be correlated, affecting statistical inference. Further research using longer-term data, questionnaires and individual rental records could improve reliability and assess whether predictions generalise over time.
 
 
-## Summary of Findings and Conclusions: Our humble suggestions to the Seoul government **
+## Summary of Findings and Conclusions: Our humble suggestions to the Seoul government
 
-
-
+Seoul's government could use rental predictions, and the relationships established between rentals, weather and time, to improve bike-sharing efficiency by allocating more bicycles during daily and seasonal peak periods and scheduling maintenance during periods of lower demand. Weather forecasts could help anticipate changes in usage, allowing resources to be adjusted accordingly. Investment in cycling infrastructure, e.g. sheltered bike lanes, could also encourage cycling during poor or undesirable weather. Finally, identifying peak user groups could help develop targeted initiatives to increase participation among underrepresented demographics, extending the scheme beyond its main working population and promoting more inclusive, sustainable urban transport.
 
 ## Ethics + Reflections
-Our investigation aimed to ensure responsible, transparent and ethical use of data, focusing on the following principles:
-1. Transparency and Data Literacy: We aimed to present our methods, findings, assumptions and limitations clearly, using meaningful visualisations to minimise misinterpretation.
-2. Privacy and Anonymity: The dataset contains largely anonymous, aggregated information about bike rentals, weather and time, without personally identifiable information about individual renters. This follows the principles of data minimisation and privacy protection.
-3. Societal Benefit: Our research aims to help Seoul identify patterns in bike usage and areas of reduced activity, potentially supporting policies that create a cleaner, healthier and less congested city.
-4. Trustworthiness and Reproducibility: We prioritised transparent methodology and clear documentation, allowing our analysis to be independently understood, checked and reproduced, while minimising reliance on AI in our reasoning and decision-making.
-5. Data Representativeness and Bias: Although the dataset covers all recorded bike rentals in Seoul over one year, limitations remain. Aggregation may conceal differences between demographic groups or geographical areas (e.g. tourists versus residents). Furthermore, external factors such as COVID-19, climate change and unobserved confounding variables may affect rental patterns and limit generalisability.
-6. Limitations and External Validity: Using only one year of data restricts our ability to identify long-term trends or account for unusual events. Consequently, our findings may not be fully generalisable to other years, populations or circumstances.
-7. Legal and Copyright Compliance: We used publicly available data from the UCI Machine Learning Repository, adhering to its Creative Commons Attribution 4.0 (CC BY 4.0) licence by appropriately crediting the original creator.
 
-In future if we had more time we would have liked to
+Our investigation prioritised ethical data use through transparency, privacy and reproducibility. We clearly documented our methods, assumptions and limitations to minimise misinterpretation. As the dataset contains anonymous, aggregated rental and weather data without personally identifiable information, individual privacy was protected. However, aggregation may conceal differences between demographic groups and geographical areas, potentially introducing bias and limiting representativeness. Furthermore, using only one year of data restricts the identification of long-term trends and the generalisability of findings to other populations or periods. We aimed to provide societal benefits by informing more sustainable urban transport policies. To ensure trustworthiness, we prioritised independent reasoning and transparent analysis. Finally, we complied with the dataset's Creative Commons Attribution 4.0 licence, appropriately crediting its original creator.
 
 
 ## References
+
+Seoul Bike Sharing Demand [Dataset]. (2020). UCI Machine Learning Repository. https://doi.org/10.24432/C5F62R.
+
+Official Website of the. (n.d.)..Four season in seoul & climate |. [online] Available at: https://english.seoul.go.kr/seoul-views/meaning-of-seoul/3-climate/.
+
+We did not use any generative AI for any stage of the project.
+
+
+
 
 
 
